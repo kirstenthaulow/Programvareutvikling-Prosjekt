@@ -25,7 +25,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>🔐 {isLogin ? "Login" : "Create Account"}</h1>
+      <h1>🔐 {isLogin ? "Welcome to My Notes" : "Create Account"}</h1>
       <p>{isLogin ? "Enter your credentials to log in." : "Sign up for a new account."}</p>
 
       <form className="login-form" onSubmit={handleAuth}>
