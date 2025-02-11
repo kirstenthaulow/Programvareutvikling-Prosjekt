@@ -1,57 +1,38 @@
-import { useState } from "react";
-import { auth } from "./firebase";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import "./login.css";
+import { useState, useEffect } from 'react'
+import { createClient, Session } from '@supabase/supabase-js'
+import { Auth } from '@supabase/auth-ui-react'
+import { ThemeSupa } from '@supabase/auth-ui-shared'
+import './login.css'
+
+const supabase = createClient("https://vjpqjszkebqlqaxhglqu.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqcHFqc3prZWJxbHFheGhnbHF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzkyNjkzNDEsImV4cCI6MjA1NDg0NTM0MX0.9i4lZyo73Tj7APp3dGDcuxdVB_gfuZT8szBrUqtgxmc")
 
 function App() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLogin, setIsLogin] = useState(true);
+  const [session, setSession] = useState<Session | null>(null)
 
-  const handleAuth = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      if (isLogin) {
-        await signInWithEmailAndPassword(auth, email, password);
-        alert("Logged in successfully!");
-      } else {
-        await createUserWithEmailAndPassword(auth, email, password);
-        alert("Account created successfully!");
-      }
-    } catch (error) {
-      alert((error as Error).message);
-    }
-  };
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session)
+    })
 
-  return (
-    <div className="container">
-      <h1>🔐 {isLogin ? "Welcome to My Notes" : "Create Account"}</h1>
-      <p>{isLogin ? "Enter your credentials to log in." : "Sign up for a new account."}</p>
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session)
+    })
 
-      <form className="login-form" onSubmit={handleAuth}>
-        <input 
-          type="email" 
-          placeholder="Email" 
-          value={email} 
-          onChange={(e) => setEmail(e.target.value)} 
-          required 
-        />
-        <input 
-          type="password" 
-          placeholder="Password" 
-          value={password} 
-          onChange={(e) => setPassword(e.target.value)} 
-          required 
-        />
-        <button type="submit">{isLogin ? "Log In" : "Sign Up"}</button>
-      </form>
+    return () => subscription.unsubscribe()
+  }, [])
 
-      <p>{isLogin ? "Don't have an account?" : "Already have an account?"}</p>
-      <button className="toggle-button" onClick={() => setIsLogin(!isLogin)}>
-        {isLogin ? "Create Account" : "Go to Login"}
-      </button>
-    </div>
-  );
+  if (!session) {
+    return (<Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />)
+  } else {
+    return (
+      <div className="container">
+        <h1>🔐 Welcome to My Notes</h1>
+        <p>Logged in successfully!</p>
+      </div>
+    )
+  }
 }
 
-export default App;
+export default App
