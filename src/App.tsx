@@ -1,14 +1,15 @@
-import Searchbar from "./components/Searchbar";
-import Subject from "./components/Subject";
+import { Routes, Route } from "react-router-dom";
+import SingleSubject from "./SingleSubject";
+import Login from "./login";
+import CourcesPage from "./courcesPage";
 
 function App() {
   return (
-   
-    <>
-    <Searchbar />
-    <Subject />
-  </>
-
+    <Routes>
+      <Route path="/singleSubject" element={<SingleSubject />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/courcesPage" element={<CourcesPage/>} />
+    </Routes>
   );
 }
 

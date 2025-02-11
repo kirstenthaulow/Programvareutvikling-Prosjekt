@@ -1,10 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './login.tsx'
+import Login from './login.tsx'
+import CourcesPage from './courcesPage.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <Login></Login>
+    <CourcesPage />
   </StrictMode>,
 )

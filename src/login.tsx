@@ -3,7 +3,7 @@ import { auth } from "./firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import "./login.css";
 
-function App() {
+function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLogin, setIsLogin] = useState(true);
@@ -54,4 +54,4 @@ function App() {
   );
 }
 
-export default App;
+export default Login;
