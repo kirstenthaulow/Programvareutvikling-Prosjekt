@@ -24,7 +24,7 @@ function Login() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
       if (session) {
-        navigate('/courcesPage')
+        navigate('/login')
       }
     })
 
@@ -33,14 +33,15 @@ function Login() {
 
   if (!session) {
     return (<Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />)
-  } else {
+  } 
+  /* else {
     return (
       <div className="container">
         <h1>🔐 Welcome to My Notes</h1>
         <a>Logged in successfully!</a>
       </div>
     )
-  }
+  } */
 }
 
 export default Login;
