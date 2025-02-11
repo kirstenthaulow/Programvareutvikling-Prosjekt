@@ -5,6 +5,7 @@ const SingleSubject = () => {
   return (
     <div>
     <div>
+          
            <div className="notesList">
            {pdfs.map((course, index) => (
            <div key={index} className="subject">{course}</div>
