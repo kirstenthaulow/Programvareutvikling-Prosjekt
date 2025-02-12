@@ -6,7 +6,7 @@ import SingleSubjectPage from "./SingleSubjectPage";
 function App() {
   return (
     <div>
-      <nav>
+      <nav> 
         <ul>
           <li>
             <Link to="/login">Login</Link>
