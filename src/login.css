@@ -3,61 +3,35 @@ html, body {
   height: 100%;
   margin: 0;
   display: flex;
-  justify-content: center;  /* Sentrer horisontalt */
-  align-items: center;      /* Sentrer vertikalt */
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f4f4;
+  font-family: Arial, sans-serif;
 }
 
-/* Sentrer container */
-.container {
+/* Sentrer hovedcontainer */
+.login-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 400px; /* Begrens bredden */
+  max-width: 400px;
   background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
 
-/* Størrelse og mellomrom for input-feltene */
-.login-form {
-  display: flex;
-  flex-direction: column;
+/* Introteksten */
+.welcome-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Stiler for Auth-komponenten */
+.auth-container {
   width: 100%;
-}
-
-.login-form input {
-  padding: 10px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 1rem;
-}
-
-/* Knappestil */
-.login-form button, .toggle-button {
-  background-color: #007bff;
-  color: white;
-  font-size: 1rem;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 10px;
-  width: 100%;
-}
-
-.login-form button:hover {
-  background-color: #0056b3;
-}
-
-.toggle-button {
-  background-color: #28a745;
-}
-
-.toggle-button:hover {
-  background-color: #218838;
 }
