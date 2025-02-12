@@ -5,6 +5,8 @@
     justify-content: center;
     height: 100vh;
     text-align: center;
+    width: 800px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   }
   
   .profile-container h1 {
@@ -29,5 +31,10 @@
   
   .profile-container button:hover {
     background-color: #cc0000;
+  }
+  #containerNotesAccount {
+    min-width: 400px;
+    min-height: 400px;
+
   }
   

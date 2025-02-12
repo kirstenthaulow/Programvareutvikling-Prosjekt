@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import Login from "./login";
-import CourcesPage from "./courcesPage";
+import CourcesPage from "./CourcesPage";
 import SingleSubjectPage from "./SingleSubjectPage";
 import FileUpload from "./fileUpload";
 import Profile from "./profile";
@@ -28,6 +28,8 @@ function AppContent() {
           <li><Link to="/courcesPage">Courses</Link></li>
           <li><Link to="/singleSubjectPage">Single Subject</Link></li>
           <li><Link to="/fileUpload">File Upload</Link></li>
+          <li><Link to="/profile">Profile</Link></li>
+
         </ul>
       </nav>
 

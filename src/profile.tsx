@@ -26,13 +26,21 @@ function Profile() {
   }
 
   return (
+      
     <div className="profile-container">
       <h1>👤 Profile</h1>
       <p>Email: {session.user.email}</p>
+      <div>
+          <h2> Shared notes </h2>
+          <div id="containerNotesAccount"> Your shared notes will be shown here </div>
+      </div>
       <button onClick={() => supabase.auth.signOut().then(() => navigate("/login"))}>
         Log Out
       </button>
+
+      
     </div>
+    
   );
 }
 
