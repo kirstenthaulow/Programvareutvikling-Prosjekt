@@ -108,32 +108,3 @@ button:focus-visible {
 
 
 
-/*MyAccount*/
-.inlineMyAccount {
-    display: flex;
-    align-items: center;
-    background: #f9f9f9;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
- .buttonAccount {
-  border-radius: 10px;
-  background-color: lavender;
-  border: solid 2px plum;
-  padding: 4px;
-  margin-left: 10px;
-}
-
-.sizeAccount {
-   background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    min-width: 800px;
-    text-align: center;
-}
-.headerAccount {
-  text-align: center;
-}
