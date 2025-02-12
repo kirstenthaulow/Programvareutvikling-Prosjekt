@@ -1,17 +1,28 @@
 
+
 function MyAccount() {
   return (
-        <div> 
-            <h1> My Account</h1>
-            <div>
+        <div className="sizeAccount"> 
+            <h1 className="headerAccount"> My Account</h1>
+            <div className="inlineMyAccount">
                 <h3>Username:</h3> 
+                <p> Get username form database</p>
+                <button className="buttonAccount">Change username</button>
             </div>
-            <h3>Password: </h3>
+            <div className="inlineMyAccount">
+                <h3> Password: </h3>
+                <p> Get password from database</p>
+                <button className="buttonAccount">Change password</button>
+            </div>
 
-            <h2> Shared notes </h2>
+            <div>
+                <h2> Shared notes </h2>
+                <div id="containerNotesAccount"> Your shared notes will be shown here </div>
 
+            </div>
 
-            <button>Log out</button>
+            <br></br>
+            <button className="buttonAccount" id="buttonLogOut">Log out</button>
 
 
         </div>
