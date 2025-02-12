@@ -1,42 +1,47 @@
-const Subject =
-	() => {
-		const courses =
-			[
-				"TMA4100",
-				"TMA4110",
-				"TMA4120",
-				"TMA4125",
-				"TMA4140",
-				"TDT4100",
-				"TDT4110",
-				"TDT4120",
-			];
+import { useEffect, useState } from 'react';
+import supabase from '../supabase';
 
-		return (
-			<div>
-				<div>
-					<div className="notesList">
-						{courses.map(
-							(
-								course,
-								index
-							) => (
-								<div
-									key={
-										index
-									}
-									className="subject"
-								>
-									{
-										course
-									}
-								</div>
-							)
-						)}
-					</div>
-				</div>
-			</div>
-		);
-	};
+const Subject = () => {
+  const [courses, setCourses] = useState<string[]>([]);
+
+  async function fetchFolderList() {
+    const { data, error } = await supabase
+      .storage
+      .from('Notater')
+      .list('', {
+        limit: 100,
+        offset: 0,
+        sortBy: { column: 'name', order: 'asc' },
+      });
+    if (error) {
+      console.log('error', error);
+      return [];
+    } else {
+      return data;
+    }
+  }
+
+  useEffect(() => {
+    fetchFolderList().then((data) => {
+      if (data) {
+        setCourses(data.map((folder) => folder.name));
+      }
+    });
+  }, []);
+
+  return (
+    <div>
+      <div>
+        <div className="notesList">
+          {courses.map((course: string, index: number) => (
+            <div key={index} className="subject">
+              {course}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default Subject;
