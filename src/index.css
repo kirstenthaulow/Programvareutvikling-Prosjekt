@@ -125,10 +125,7 @@ button:focus-visible {
   padding: 4px;
   margin-left: 10px;
 }
-#containerNotesAccount {
-  background-color: beige;
-  min-height: 300px;
-}
+
 .sizeAccount {
    background: white;
     padding: 30px;

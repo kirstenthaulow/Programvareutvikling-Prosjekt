@@ -28,6 +28,8 @@ function AppContent() {
           <li><Link to="/courcesPage">Courses</Link></li>
           <li><Link to="/singleSubjectPage">Single Subject</Link></li>
           <li><Link to="/fileUpload">File Upload</Link></li>
+          <li><Link to="/profile">Profile</Link></li>
+
         </ul>
       </nav>
 
