@@ -1,12 +1,7 @@
 import { useState } from "react";
-import { createClient } from "@supabase/supabase-js";
 import "./login.css";
 import Searchbar from "./components/Searchbar";
-
-const supabase = createClient(
-  "https://vjpqjszkebqlqaxhglqu.supabase.co",
-  "your-public-anon-key"
-);
+import supabase from "./supabase";
 
 function FileUpload() {
   const [file, setFile] = useState(null);
