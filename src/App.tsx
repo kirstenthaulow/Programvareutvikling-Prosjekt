@@ -33,7 +33,8 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
-        <Route path="/singleSubjectPage" element={<SingleSubjectPage />} />
+        <Route path="/singleSubjectPage/:course" element={<SingleSubjectPage />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/courcesPage" element={<CourcesPage />} />
         <Route path="/fileUpload" element={<FileUpload />} />
