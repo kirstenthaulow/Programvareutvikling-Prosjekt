@@ -3,6 +3,7 @@ import Login from "./login";
 import CourcesPage from "./courcesPage";
 import SingleSubjectPage from "./SingleSubjectPage";
 import FileUpload from "./fileUpload";
+
 function App() {
   return (
     <div>
@@ -24,7 +25,8 @@ function App() {
       </nav>
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
-        <Route path="/singleSubjectPage" element={<SingleSubjectPage />} />
+        <Route path="/singleSubjectPage/:course" element={<SingleSubjectPage />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/courcesPage" element={<CourcesPage />} />
         <Route path="/fileUpload" element={<FileUpload />}  />

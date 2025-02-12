@@ -1,20 +1,46 @@
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import Searchbar from "./Searchbar";
+import supabase from '../supabase';
 
-const SingleSubject = () => {
-    const pdfs = ["oving1", "oving2", "oving3", "oving4", "oving5", "oving6", "oving7", "oving8"];
+const SingleSubjectPage = () => {
+  const { course } = useParams<{ course: string }>();
+  const [pdfs, setPdfs] = useState<string[]>([]);
 
+  useEffect(() => {
+    async function fetchPdfs() {
+      const { data, error } = await supabase
+        .storage
+        .from('Notater')
+        .list(`${course}`);
+      if (error) {
+        console.log('error', error);
+      } else {
+        setPdfs(data.map((file) => file.name));
+      }
+    }
+
+    if (course) {
+      fetchPdfs();
+    }
+  }, [course]);
+
+  console.log(pdfs);
+  
   return (
-    <div>
-    <div>
-          
-           <div className="notesList">
-           {pdfs.map((course, index) => (
-           <div key={index} className="subject">{course}</div>
-           ))}
-           </div>
-   </div>
-   
-</div>
+    <>
+      <Searchbar />
+      <div>
+        <div className="notesList">
+          {pdfs.map((pdf, index) => (
+            <div key={index} className="subject">
+              {pdf}
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
   );
 };
 
-export default SingleSubject;
+export default SingleSubjectPage;
