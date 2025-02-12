@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useState, ChangeEvent, FormEvent } from "react";
 import "./login.css";
 import Searchbar from "./components/Searchbar";
 import supabase from "./supabase";
 
 function FileUpload() {
-  const [file, setFile] = useState(null);
+  const [file, setFile] = useState<File | null>(null);
 
-  const handleFileChange = (event) => {
-    setFile(event.target.files[0]); // Store the selected file
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files.length > 0) {
+      setFile(event.target.files[0]); // Store the selected file
+    }
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!file) {
       console.log("No file selected");
@@ -49,4 +51,3 @@ function FileUpload() {
 }
 
 export default FileUpload;
-
