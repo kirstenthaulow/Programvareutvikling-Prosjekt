@@ -30,6 +30,7 @@ const SingleSubjectPage = () => {
   return (
     <>
       <div>
+        <h1> {course}</h1>
         <div className="notesList">
           {pdfs.map((pdf) => (
             <div key={pdf} className="subject">

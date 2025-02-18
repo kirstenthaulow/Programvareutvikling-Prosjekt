@@ -5,7 +5,7 @@ import SingleSubjectPage from "./SingleSubjectPage";
 import FileUpload from "./fileUpload";
 import Profile from "./profile";
 import ProfileButton from "./components/ProfileButton";
-
+import NavigateBar from "./components/NavigateBar"; 
 function App() {
   return (
     <div>
@@ -20,7 +20,7 @@ function AppContent() {
   return (
     <div>
       {/* Skjuler knappen på innloggingssiden */}
-      {location.pathname !== "/login" && <ProfileButton />}
+      {location.pathname !== "/login" && <NavigateBar />}
 
       
       <Routes>

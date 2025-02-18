@@ -1,16 +1,20 @@
 nav {
     position: fixed;
-    top: 10px;
-    left: 10px;
+    top: 0px;
+    left: 0px;
     background-color: aliceblue;
     color: white;
     border: none;
     z-index: 1000;
     width: 100%;
+    padding: 10px;
 }
 #homeButton {
-    background-color: none;
+    background-color: aliceblue;
     border: none;
+}
+#homeButton:hover {
+    cursor: pointer;
 }
 .favButton {
     background-color: aliceblue;
