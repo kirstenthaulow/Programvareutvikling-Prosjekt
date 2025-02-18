@@ -1,0 +1,23 @@
+nav {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: aliceblue;
+    color: white;
+    border: none;
+    z-index: 1000;
+    width: 100%;
+}
+#homeButton {
+    background-color: none;
+    border: none;
+}
+.favButton {
+    background-color: aliceblue;
+    border: none;
+    position: fixed;
+    top: 17px;
+    right: 140px;
+    padding: 5px;
+    font-size: 15px;
+}
