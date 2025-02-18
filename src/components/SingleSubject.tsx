@@ -28,24 +28,24 @@ const SingleSubjectPage = () => {
   }, [course]);
 
   return (
-    <>
-      <div>
-        <h1> {course}</h1>
-        <div className="notesList">
-          {pdfs.map((pdf) => (
-            <div key={pdf} className="subject">
-              {pdf}
-            </div>
-          ))}
-        </div>
-        <button 
-          className="uploadFileButton" 
-          onClick={() => navigate("/fileUpload")} 
-        >
-          Upload File
-        </button>
+    <div>
+      <h1> {course}</h1>
+      <button 
+        className="uploadFileButton" 
+        onClick={() => navigate("/fileUpload")} 
+        style={{ marginBottom: '20px' }}
+        
+      >
+        Upload File
+      </button>
+      <div className="notesList">
+        {pdfs.map((pdf) => (
+          <div key={pdf} className="subject">
+            {pdf}
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 };
 
