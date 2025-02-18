@@ -1,0 +1,40 @@
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    width: 800px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+  
+  .profile-container h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  
+  .profile-container p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  
+  .profile-container button {
+    background-color: #ff4d4d;
+    color: white;
+    font-size: 1rem;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .profile-container button:hover {
+    background-color: #cc0000;
+  }
+  #containerNotesAccount {
+    min-width: 400px;
+    min-height: 400px;
+
+  }
+  
