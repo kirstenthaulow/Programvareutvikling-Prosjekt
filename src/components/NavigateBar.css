@@ -2,7 +2,7 @@ nav {
     position: fixed;
     top: 0px;
     left: 0px;
-    background-color: aliceblue;
+    background-color: #1B263B;
     color: white;
     border: none;
     z-index: 1000;
@@ -10,18 +10,38 @@ nav {
     padding: 10px;
 }
 #homeButton {
-    background-color: aliceblue;
+    background-color: #1b263b;
     border: none;
+    color: white;
 }
 #homeButton:hover {
     cursor: pointer;
+    color: orange;
 }
+#star {
+    color: orange;
+    position: fixed;
+    right: 210px;
+    top: 20px;
+}
+
 .favButton {
-    background-color: aliceblue;
+    background-color: #1B263B;
+    color: white;
     border: none;
     position: fixed;
     top: 17px;
     right: 140px;
     padding: 5px;
     font-size: 15px;
+    display: flex;
+    align-items: center;
+    
+}
+.favButton:hover {
+    color: orange;
+    cursor: pointer;
+}
+.favButton:hover #star {
+    fill: orange;
 }
