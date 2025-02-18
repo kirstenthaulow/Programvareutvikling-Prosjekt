@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import Login from "./login";
-import CourcesPage from "./CourcesPage";
+import CourcesPage from "./courcesPage";
 import SingleSubjectPage from "./SingleSubjectPage";
 import FileUpload from "./fileUpload";
 import Profile from "./profile";
