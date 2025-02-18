@@ -41,6 +41,7 @@ function AppContent() {
         <Route path="/login" element={<Login />} />
         <Route path="/courcesPage" element={<CourcesPage />} />
         <Route path="/fileUpload" element={<FileUpload />} />
+        <Route path="/:course/FileUpload" element={<FileUpload />} />
         <Route path="/profile" element={<Profile />} />
       </Routes>
     </div>
