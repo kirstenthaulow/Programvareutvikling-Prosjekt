@@ -6,6 +6,8 @@ import FileUpload from "./fileUpload";
 import Profile from "./profile";
 import ProfileButton from "./components/ProfileButton";
 import NavigateBar from "./components/NavigateBar"; 
+import EditNote from "./editNote";
+
 function App() {
   return (
     <div>
@@ -25,8 +27,8 @@ function AppContent() {
       
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
-        <Route path="/singleSubjectPage/:course" element={<SingleSubjectPage />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/:course" element={<SingleSubjectPage />} />
+        <Route path="/:course/:file" element={<EditNote />} />
         <Route path="/login" element={<Login />} />
         <Route path="/courcesPage" element={<CourcesPage />} />
         <Route path="/fileUpload" element={<FileUpload />} />
