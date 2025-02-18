@@ -2,7 +2,7 @@
     position: fixed;
     top: 10px;
     right: 10px;
-    background-color: #007bff;
+    background-color: #01A7C2;
     color: white;
     font-size: 1rem;
     padding: 8px 12px;
@@ -13,6 +13,6 @@
   }
   
   .profile-button:hover {
-    background-color: #0056b3;
+    background-color: #0195AF;
   }
   

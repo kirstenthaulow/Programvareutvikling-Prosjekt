@@ -71,25 +71,31 @@ button:focus-visible {
 
 /*Subject*/
 .subject {
-  width: 130px;
-  height: 130px;
-  background-color: #B9FBC0;
+  width: 150px;
+  height: 150px;
+  background-color: #007090;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
   font-weight: bold;
   font-family: sans-serif;
+  color: white;
+  font-size: large;
+  overflow: scroll; /* Hide overflow text */
+  padding: 1px; /* Add padding to prevent text from touching the edges */
+  text-align: center; /* Center align the text */
+  word-wrap: break-word; /* Allow text to wrap inside the box */
 }
 .subject:hover {
   cursor: pointer;
-  background-color: #9ffaa9;
+  background-color: #006989;
 }
 .notesList {
   display: flex;
-  justify-content: center; /* Sentrerer boksene horisontalt */
-  flex-wrap: wrap; /* Sørger for at boksene brytes til ny linje */
-  gap: 20px; /* Mellomrom mellom boksene */
+  justify-content: center; /* Center the boxes horizontally */
+  flex-wrap: wrap; /* Ensure the boxes wrap to a new line */
+  gap: 20px; /* Space between the boxes */
   max-width: 700px; /* Juster for ønsket bredde */
   margin: 0 auto; /* Sentrerer containeren */
 }
