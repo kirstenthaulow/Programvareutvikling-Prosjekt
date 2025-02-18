@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Searchbar from "./Searchbar";
 import supabase from '../supabase';
@@ -6,6 +6,7 @@ import supabase from '../supabase';
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
   const [pdfs, setPdfs] = useState<string[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchPdfs() {
@@ -24,8 +25,6 @@ const SingleSubjectPage = () => {
       fetchPdfs();
     }
   }, [course]);
-
-  console.log(pdfs);
   
   return (
     <>
@@ -33,7 +32,7 @@ const SingleSubjectPage = () => {
       <div>
         <div className="notesList">
           {pdfs.map((pdf, index) => (
-            <div key={index} className="subject">
+            <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf}`)}>
               {pdf}
             </div>
           ))}

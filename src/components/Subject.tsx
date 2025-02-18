@@ -36,7 +36,7 @@ const Subject = () => {
       <div>
         <div className="notesList">
           {courses.map((course: string, index: number) => (
-            <div key={index} className="subject" onClick={() => navigate(`/singleSubjectPage/${course}`)}>
+            <div key={index} className="subject" onClick={() => navigate(`/${course}`)}>
               {course}
             </div>
           ))}
