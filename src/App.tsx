@@ -22,17 +22,7 @@ function AppContent() {
       {/* Skjuler knappen på innloggingssiden */}
       {location.pathname !== "/login" && <ProfileButton />}
 
-      <nav>
-        <ul>
-          <li><Link to="/login">Login</Link></li>
-          <li><Link to="/courcesPage">Courses</Link></li>
-          <li><Link to="/singleSubjectPage">Single Subject</Link></li>
-          <li><Link to="/fileUpload">File Upload</Link></li>
-          <li><Link to="/profile">Profile</Link></li>
-
-        </ul>
-      </nav>
-
+      
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/singleSubjectPage/:course" element={<SingleSubjectPage />} />
