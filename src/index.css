@@ -1,4 +1,4 @@
-/*:root {
+:root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -65,46 +65,4 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
-
-
-}*/
-
-/*Subject*/
-.subject {
-  width: 130px;
-  height: 130px;
-  background-color: #B9FBC0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  font-weight: bold;
-  font-family: sans-serif;
 }
-.subject:hover {
-  cursor: pointer;
-  background-color: #9ffaa9;
-}
-.notesList {
-  display: flex;
-  justify-content: center; /* Sentrerer boksene horisontalt */
-  flex-wrap: wrap; /* Sørger for at boksene brytes til ny linje */
-  gap: 20px; /* Mellomrom mellom boksene */
-  max-width: 700px; /* Juster for ønsket bredde */
-  margin: 0 auto; /* Sentrerer containeren */
-}
-
-.inputSearch {
-  display: flex;
-  align-items: center;
-  border-radius: 10px;
-  border: solid 2px black;
-  padding: 5px;
-}
-.search {
-  margin-left: 650px;
-  margin-bottom: 20px;
-}
-
-
-
