@@ -6,7 +6,7 @@ import './uploadFileButton.css';
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
   const [pdfs, setPdfs] = useState<string[]>([]);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchPdfs() {
