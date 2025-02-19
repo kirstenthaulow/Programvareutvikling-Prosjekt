@@ -1,10 +1,9 @@
-import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Login from './login';
 import CourcesPage from './courcesPage';
 import SingleSubjectPage from './SingleSubjectPage';
 import FileUpload from './fileUpload';
 import Profile from './profile';
-import ProfileButton from './components/ProfileButton';
 import NavigateBar from './components/NavigateBar';
 import EditNote from './editNote';
 
