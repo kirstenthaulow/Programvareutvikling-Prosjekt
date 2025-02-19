@@ -4,8 +4,7 @@ import { deleteFile } from './supabase';
 import supabase from './supabase';
 
 function EditNote() {
-  const { course: courseName } = useParams<{ course: string }>();
-  const { file: fileName } = useParams<{ file: string }>();
+  const { course: courseName, file: fileName } = useParams<{ course: string, file: string }>();
   const navigate = useNavigate();
   const [file, setFile] = useState<File | null>(null);
 

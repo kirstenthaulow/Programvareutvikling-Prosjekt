@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import supabase from '../supabase';
-import Star from './Star'; // Pass på at denne importstien er korrekt
+import Star from './Star'; // Ensure this import path is correct
 import './uploadFileButton.css';
 
 const SingleSubjectPage = () => {
@@ -10,11 +10,11 @@ const SingleSubjectPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    async function fetchPdfs() {
+    async function fetchPdfs(course: string) {
       const { data, error } = await supabase
         .storage
         .from('Notater')
-        .list(`${course}`);
+        .list(course);
       if (error) {
         console.log('error', error);
       } else {
@@ -23,7 +23,7 @@ const SingleSubjectPage = () => {
     }
 
     if (course) {
-      fetchPdfs();
+      fetchPdfs(course);
     }
   }, [course]);
 
@@ -47,10 +47,15 @@ const SingleSubjectPage = () => {
       <div className="notesList">
         {pdfs.map((pdf, index) => (
           <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf.name}`)}>
-            <Star isFavorited={pdf.isFavorited} onClick={(e) => {
-              e.stopPropagation();  // Forhindrer navigasjon når stjernen klikkes
-              toggleFavorite(pdf.name);
-            }} />
+            <Star 
+              isFavorited={pdf.isFavorited} 
+              course={course == undefined ? '' : course}
+              file={pdf.name} 
+              onClick={(e) => {
+                e.stopPropagation();  // Prevent navigation when the star is clicked
+                toggleFavorite(pdf.name);
+              }} 
+            />
             {pdf.name}
           </div>
         ))}
