@@ -41,11 +41,19 @@ function EditNote() {
   };
 
   return (
+  
+
     <div className='editNoteContainer'>
       <h1 className='editNoteHeader'>Edit Note</h1>
-      <p className='editNoteP'><strong>Course: </strong>{courseName}</p>
+      <p className='editNoteP'><strong>Course:</strong> {courseName}</p>
       <p className='editNoteFile'><strong>File:</strong> {fileName}</p>
-      <button className='deleteFileButton'
+      <button className="openFileButton" onClick={() => {
+        const { data } = supabase.storage.from('Notater').getPublicUrl(`${courseName}/${fileName}`);
+        if (data) {
+          window.open(data.publicUrl, '_blank');
+        }
+      }} >Open File</button>
+      <button className="deleteFileButton"
         onClick={async () => {
           if (courseName && fileName) {
             await deleteFile(courseName, fileName);
