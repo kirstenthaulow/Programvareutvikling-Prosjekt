@@ -44,6 +44,12 @@ function EditNote() {
       <h1>Edit Note</h1>
       <p>Course: {courseName}</p>
       <p>File: {fileName}</p>
+      <button onClick={() => {
+        const { data } = supabase.storage.from('Notater').getPublicUrl(`${courseName}/${fileName}`);
+        if (data) {
+          window.open(data.publicUrl, '_blank');
+        }
+      }} >Open File</button>
       <button
         onClick={async () => {
           if (courseName && fileName) {
