@@ -1,62 +1,107 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import supabase from '../supabase';
-import Star from './Star'; // Ensure this import path is correct
+import Star from './Star';
 import './uploadFileButton.css';
+import { FileObject } from '@supabase/storage-js';
+
+interface FileObjectWithFavorite extends FileObject {
+  isFavorited: boolean;
+}
 
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
-  const [pdfs, setPdfs] = useState<{ name: string, isFavorited: boolean }[]>([]);
+  const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    async function fetchPdfs(course: string) {
-      const { data, error } = await supabase
-        .storage
-        .from('Notater')
-        .list(course);
-      if (error) {
-        console.log('error', error);
-      } else {
-        setPdfs(data.map((file) => ({ name: file.name, isFavorited: false })));
-      }
-    }
+  const fetchFavorited = useCallback(async () => {
+    try {
+      const user = await supabase.auth.getUser();
+      const userId = user.data.user?.id;
 
-    if (course) {
-      fetchPdfs(course);
+      if (userId) {
+        const { data, error } = await supabase
+          .from('Favorites')
+          .select('product_id')
+          .eq('user_id', userId);
+        if (error) {
+          console.error('Error fetching favorites:', error);
+          return [];
+        }
+        return data.map((favorite: { product_id: string }) => favorite.product_id);
+      }
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      return [];
     }
-  }, [course]);
+  }, []);
+
+  const fetchFiles = useCallback(async (course: string) => {
+    const { data, error } = await supabase.storage.from('Notater').list(course);
+    if (error) {
+      console.error('Error fetching files:', error);
+      return [];
+    }
+    return data;
+  }, []);
+
+  const fetchData = useCallback(async (course: string) => {
+    try {
+      const [filesData, favoritedFiles] = await Promise.all([
+        fetchFiles(course),
+        fetchFavorited(),
+      ]);
+
+      if (filesData && favoritedFiles) {
+        setFiles(
+          filesData.map((file: FileObject) => ({
+            ...file,
+            isFavorited: favoritedFiles.includes(file.id),
+          }))
+        );
+      }
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  }, [fetchFiles, fetchFavorited]);
+
+  useEffect(() => {
+    if (course) {
+      fetchData(course);
+    }
+  }, [course, fetchData]);
 
   const toggleFavorite = (fileName: string) => {
-    const updatedPdfs = pdfs.map(pdf =>
-      pdf.name === fileName ? { ...pdf, isFavorited: !pdf.isFavorited } : pdf
+    setFiles((prevFiles) =>
+      prevFiles.map((file) =>
+        file.name === fileName ? { ...file, isFavorited: !file.isFavorited } : file
+      )
     );
-    setPdfs(updatedPdfs);
   };
 
   return (
     <div>
       <h1>{course}</h1>
-      <button 
-        className="uploadFileButton" 
-        onClick={() => navigate(`/fileUpload/${course}`)} 
+      <button
+        className="uploadFileButton"
+        onClick={() => navigate(`/fileUpload/${course}`)}
         style={{ marginBottom: '20px' }}
       >
         Upload File
       </button>
       <div className="notesList">
-        {pdfs.map((pdf, index) => (
-          <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf.name}`)}>
-            <Star 
-              isFavorited={pdf.isFavorited} 
-              course={course == undefined ? '' : course}
-              file={pdf.name} 
+        {files.map((file, index) => (
+          <div key={index} className="subject" onClick={() => navigate(`/${course}/${file.name}`)}>
+            <Star
+              isFavorited={file.isFavorited}
+              course={course || ''}
+              file={file.name}
               onClick={(e) => {
-                e.stopPropagation();  // Prevent navigation when the star is clicked
-                toggleFavorite(pdf.name);
-              }} 
+                e.stopPropagation(); // Prevent navigation when the star is clicked
+                toggleFavorite(file.name);
+              }}
             />
-            {pdf.name}
+            {file.name}
           </div>
         ))}
       </div>
