@@ -1,18 +1,21 @@
 import { useState, ChangeEvent, FormEvent } from "react";
 import "./login.css";
-import Searchbar from "./components/Searchbar";
 import supabase from "./supabase";
+import "./fileUpload.css"; 
 
 function FileUpload() {
     const [file, setFile] = useState<File | null>(null);
+    const [fileName, setFileName] = useState<string>("No file chosen");
     var course = "TDT4140";
 
     const handleCourseChange = (event: ChangeEvent<HTMLSelectElement>) => {
         course = event.target.value;
     }
+
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files.length > 0) {
             setFile(event.target.files[0]); // Store the selected file
+            setFileName(event.target.files[0].name); // Store the file name
         }
     };
 
@@ -38,20 +41,25 @@ function FileUpload() {
         }
     };
 
+    // <input type="text" placeholder="Title" className="title" />
+    // <textarea placeholder="Description of your note" className="description" />
+
     return (
-        <>
-            <Searchbar />
-            <div>
-                <form onSubmit={handleSubmit}>
-                    <select onChange={handleCourseChange} id="course" name="course">
-                        <option value="TDT4140">TDT4140</option>
-                        <option value="TDT4145">TDT4145</option>
-                    </select>
-                    <input type="file" onChange={handleFileChange} />
-                    <input type="submit" value="Upload File" />
+        <div className="uploadContainer">
+            <div className="uploadBox">
+                <h1 className="uploadHeader" >Upload your note here!</h1>
+                <form onSubmit={handleSubmit} className="uploadForm">
+                    <div className="fileInputContainer">
+                        <label className="fileInputLabel">
+                            Choose File
+                            <input type="file" onChange={handleFileChange} className="fileInput" />
+                        </label>
+                        <span className="fileName">{fileName}</span>
+                    </div>
+                    <input type="submit" value="Upload File" className="submitButton" />
                 </form>
             </div>
-        </>
+        </div>
     );
 }
 

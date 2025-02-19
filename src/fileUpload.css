@@ -1,0 +1,107 @@
+.title {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  width: 90%; /* Adjust width to be within the box */
+  padding: 10px; /* Add padding for better appearance */
+  border-radius: 10px; /* Add rounded edges */
+  border: 2px solid #007090; /* Optional: Add a border */
+  font-size: 16px; /* Optional: Increase font size */
+  font-family: sans-serif; /* Ensure consistent font */
+  background-color: white;
+}
+
+.description {
+  display: flex;
+  justify-content: flex-start; /* Align text to the top */
+  align-items: flex-start; /* Align text to the top */
+  margin-top: 10px;
+  width: 90%; /* Adjust width to be within the box */
+  padding: 10px; /* Add padding for better appearance */
+  height: 100px; /* Increase the height for more space */
+  border-radius: 10px; /* Add rounded edges */
+  border: 2px solid #007090; /* Optional: Add a border */
+  font-size: 16px; /* Optional: Increase font size */
+  font-family: sans-serif; /* Ensure consistent font */
+  text-align: start; /* Align text to the start */
+  background-color: white;
+}
+
+.uploadForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align items to the left */
+  gap: 10px; /* Space between the input fields */
+}
+
+.fileInputContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between the button and the file name */
+}
+
+.fileInput {
+  display: none; /* Hide the actual file input */
+}
+
+.fileInputLabel {
+  padding: 10px 20px;
+  background-color: #007090;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+}
+
+.fileInputLabel:hover {
+  background-color: #005D7A;
+}
+
+.fileName {
+  font-size: 14px;
+  font-family: sans-serif;
+  color: #333;
+}
+
+.submitButton {
+  padding: 10px 20px;
+  background-color: #2E8B57;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: sans-serif; /* Ensure consistent font */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submitButton:hover {
+  background-color: #23704A;
+}
+
+.uploadContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full height of the viewport */
+  background-color: #f4f4f4; /* Background color of the page */
+}
+
+.uploadBox {
+  background-color: #93BFD0; /* Slightly darker than the background */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+  width: 400px; /* Fixed width for the box */
+  text-align: center;
+}
+
+.uploadHeader {
+  color: #002E40;
+  margin: 0 auto;
+  padding: 10px;
+}
