@@ -1,6 +1,6 @@
 import "./NavigateBar.css"; 
 import { useNavigate } from "react-router-dom";
-import { Home } from "lucide-react"; 
+import { Home, Star } from "lucide-react"; 
 import ProfileButton from "./ProfileButton";
 
 

@@ -1,13 +1,12 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import supabase from '../supabase';
-import { useNavigate } from 'react-router-dom';
 import './uploadFileButton.css';
 
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
   const [pdfs, setPdfs] = useState<string[]>([]);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchPdfs() {
@@ -26,26 +25,26 @@ const SingleSubjectPage = () => {
       fetchPdfs();
     }
   }, [course]);
-
+  
   return (
-    <>
-      <div>
-        <h1> {course}</h1>
-        <div className="notesList">
-          {pdfs.map((pdf) => (
-            <div key={pdf} className="subject">
-              {pdf}
-            </div>
-          ))}
-        </div>
-        <button 
-          className="uploadFileButton" 
-          onClick={() => navigate("/fileUpload")} 
-        >
-          Upload File
-        </button>
+    <div>
+      <h1> {course}</h1>
+      <button 
+        className="uploadFileButton" 
+        onClick={() => navigate("/fileUpload")} 
+        style={{ marginBottom: '20px' }}
+        
+      >
+        Upload File
+      </button>
+      <div className="notesList">
+        {pdfs.map((pdf, index) => (
+          <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf}`)}>
+            {pdf}
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 };
 
