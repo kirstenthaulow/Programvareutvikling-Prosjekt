@@ -2,6 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { deleteFile } from './supabase';
 import supabase from './supabase';
+import './editNote.css'
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{ course: string, file: string }>();
@@ -39,17 +40,19 @@ function EditNote() {
   };
 
   return (
-    <div>
-      <h1>Edit Note</h1>
-      <p>Course: {courseName}</p>
-      <p>File: {fileName}</p>
-      <button onClick={() => {
+  
+
+    <div className='editNoteContainer'>
+      <h1 className='editNoteHeader'>Edit Note</h1>
+      <p className='editNoteP'><strong>Course:</strong> {courseName}</p>
+      <p className='editNoteFile'><strong>File:</strong> {fileName}</p>
+      <button className="openFileButton" onClick={() => {
         const { data } = supabase.storage.from('Notater').getPublicUrl(`${courseName}/${fileName}`);
         if (data) {
           window.open(data.publicUrl, '_blank');
         }
       }} >Open File</button>
-      <button
+      <button className="deleteFileButton"
         onClick={async () => {
           if (courseName && fileName) {
             await deleteFile(courseName, fileName);
@@ -62,11 +65,12 @@ function EditNote() {
       >
         Delete File
       </button>
-
-      <div>
+     
+      <p className='replace'> <strong>Replace file: </strong></p>
+      <div className='chooseFile'>
         <form onSubmit={handleSubmit}>
           <input type="file" onChange={handleFileChange} />
-          <input type="submit" value="Upload File" />
+          <input className="submitEdit" type="submit" value="Upload File" />
         </form>
       </div>
     </div>
