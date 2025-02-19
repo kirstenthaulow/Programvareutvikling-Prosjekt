@@ -80,15 +80,6 @@ const SingleSubjectPage = () => {
   };
 
   return (
-    <div>
-      <h1>{course}</h1>
-      <button
-        className="uploadFileButton"
-        onClick={() => navigate(`/fileUpload/${course}`)}
-        style={{ marginBottom: '20px' }}
-      >
-        Upload File
-      </button>
       <div className="notesList">
         {files.map((file, index) => (
           <div key={index} className="subject" onClick={() => navigate(`/${course}/${file.name}`)}>
@@ -105,7 +96,6 @@ const SingleSubjectPage = () => {
           </div>
         ))}
       </div>
-    </div>
   );
 };
 
