@@ -1,6 +1,6 @@
 import "./NavigateBar.css"; 
 import { useNavigate } from "react-router-dom";
-import { Home } from "lucide-react"; 
+import { Home, Star } from "lucide-react"; 
 import ProfileButton from "./ProfileButton";
 
 function NavigateBar() {
@@ -9,7 +9,7 @@ function NavigateBar() {
     return (
         <nav>
             <button id="homeButton" onClick={() => navigate("/courcesPage")}><Home size={30}/> </button>
-            <button className="favButton" onClick={() => navigate("/courcesPage")}> Favorites </button>
+            <button className="favButton" onClick={() => navigate("/courcesPage")}> < Star size = {20} id ="star"/> Favorites </button>
             <ProfileButton/>
 
         </nav>

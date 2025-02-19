@@ -17,6 +17,14 @@ nav {
 #homeButton:hover {
     cursor: pointer;
 }
+
+#star{
+    color: orange;
+    position: fixed;
+    right: 210px;
+    top: 20px;
+
+}
 .favButton {
     background-color: #006989;
     border: none;
@@ -26,4 +34,14 @@ nav {
     padding: 5px;
     font-size: 15px;
     color: white;
+}
+
+.favButton:hover{
+    color: orange;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.favButton:hover #star{
+    fill:orange
 }
