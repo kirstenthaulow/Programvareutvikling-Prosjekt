@@ -8,7 +8,10 @@ interface StarProps {
 }
 
 const Star: React.FC<StarProps> = ({ isFavorited, onClick }) => (
-  <button onClick={onClick} style={{ border: 'none', background: 'none', cursor: 'pointer' }}>
+  <button
+    onClick={onClick}
+    style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+  >
     <FaStar color={isFavorited ? 'gold' : 'gray'} size={24} />
   </button>
 );
