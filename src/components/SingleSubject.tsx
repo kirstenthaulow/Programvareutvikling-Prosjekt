@@ -1,11 +1,12 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import supabase from '../supabase';
+import Star from './Star'; // Pass på at denne importstien er korrekt
 import './uploadFileButton.css';
 
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
-  const [pdfs, setPdfs] = useState<string[]>([]);
+  const [pdfs, setPdfs] = useState<{ name: string, isFavorited: boolean }[]>([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -17,7 +18,7 @@ const SingleSubjectPage = () => {
       if (error) {
         console.log('error', error);
       } else {
-        setPdfs(data.map((file) => file.name));
+        setPdfs(data.map((file) => ({ name: file.name, isFavorited: false })));
       }
     }
 
@@ -25,22 +26,32 @@ const SingleSubjectPage = () => {
       fetchPdfs();
     }
   }, [course]);
-  
+
+  const toggleFavorite = (fileName: string) => {
+    const updatedPdfs = pdfs.map(pdf =>
+      pdf.name === fileName ? { ...pdf, isFavorited: !pdf.isFavorited } : pdf
+    );
+    setPdfs(updatedPdfs);
+  };
+
   return (
     <div>
-      <h1> {course}</h1>
+      <h1>{course}</h1>
       <button 
         className="uploadFileButton" 
         onClick={() => navigate(`/fileUpload/${course}`)} 
         style={{ marginBottom: '20px' }}
-        
       >
         Upload File
       </button>
       <div className="notesList">
         {pdfs.map((pdf, index) => (
-          <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf}`)}>
-            {pdf}
+          <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf.name}`)}>
+            <Star isFavorited={pdf.isFavorited} onClick={(e) => {
+              e.stopPropagation();  // Forhindrer navigasjon når stjernen klikkes
+              toggleFavorite(pdf.name);
+            }} />
+            {pdf.name}
           </div>
         ))}
       </div>
