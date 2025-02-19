@@ -44,7 +44,7 @@ const Subject = () => {
     <div>
       <div className="notesList">
         {courses.map((course, index) => (
-          <div key={index} className="subject" onClick={() => navigate(`/singleSubjectPage/${course.name}`)}>
+          <div key={index} className="subject" onClick={() => navigate(`/${course.name}`)}>
             <Star isFavorited={course.isFavorited} onClick={(e) => {
               e.stopPropagation();  // Forhindrer navigasjon når stjernen klikkes
               toggleFavorite(course.name);
