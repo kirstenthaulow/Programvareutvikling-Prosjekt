@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import supabase from '../supabase';
 import { useNavigate } from 'react-router-dom';
+import Star from './Star';  // Sørg for at denne stien er riktig
 
 const Subject = () => {
-  const [courses, setCourses] = useState<string[]>([]);
+  const [courses, setCourses] = useState<any[]>([]);  // Oppdatert for å håndtere objekter
+  const [favorites, setFavorites] = useState<string[]>([]);
   const navigate = useNavigate();
 
   async function fetchFolderList() {
@@ -16,31 +18,40 @@ const Subject = () => {
         sortBy: { column: 'name', order: 'asc' },
       });
     if (error) {
-      console.log('error', error);
+      console.error('error', error);
       return [];
     } else {
-      return data;
+      return data || [];
     }
   }
 
   useEffect(() => {
     fetchFolderList().then((data) => {
       if (data) {
-        setCourses(data.map((folder) => folder.name));
+        setCourses(data.map((folder) => ({ ...folder, isFavorited: false })));
       }
     });
   }, []);
 
+  const toggleFavorite = (courseName: string) => {
+    const updatedCourses = courses.map(course =>
+      course.name === courseName ? { ...course, isFavorited: !course.isFavorited } : course
+    );
+    setCourses(updatedCourses);
+  };
+
   return (
     <div>
-      <div>
-        <div className="notesList">
-          {courses.map((course: string, index: number) => (
-            <div key={index} className="subject" onClick={() => navigate(`/${course}`)}>
-              {course}
-            </div>
-          ))}
-        </div>
+      <div className="notesList">
+        {courses.map((course, index) => (
+          <div key={index} className="subject" onClick={() => navigate(`/singleSubjectPage/${course.name}`)}>
+            <Star isFavorited={course.isFavorited} onClick={(e) => {
+              e.stopPropagation();  // Forhindrer navigasjon når stjernen klikkes
+              toggleFavorite(course.name);
+            }} />
+            {course.name}
+          </div>
+        ))}
       </div>
     </div>
   );
