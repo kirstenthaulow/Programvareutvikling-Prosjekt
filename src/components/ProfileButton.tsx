@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import supabase from '../supabase'; // Tilpass stien etter din prosjektstruktur
-import { Session } from "@supabase/supabase-js";
-import "./ProfileButton.css"; // Sørg for å ha en CSS-fil
+import { Session } from '@supabase/supabase-js';
+import './ProfileButton.css'; // Sørg for å ha en CSS-fil
 
 function ProfileButton() {
   const [session, setSession] = useState<Session | null>(null);
@@ -13,7 +13,9 @@ function ProfileButton() {
       setSession(session);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
     });
 
@@ -23,7 +25,7 @@ function ProfileButton() {
   if (!session) return null; // Skjuler knappen hvis brukeren ikke er innlogget
 
   return (
-    <button className="profile-button" onClick={() => navigate("/profile")}>
+    <button className="profile-button" onClick={() => navigate('/profile')}>
       👤 Profile
     </button>
   );

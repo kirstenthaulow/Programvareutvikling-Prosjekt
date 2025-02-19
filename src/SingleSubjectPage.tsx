@@ -1,10 +1,7 @@
-import SingleSubject from "./components/SingleSubject";
+import SingleSubject from './components/SingleSubject';
 
 function SingleSubjectPage() {
-  return (
-    <SingleSubject />
-    
-  );
+  return <SingleSubject />;
 }
 
 export default SingleSubjectPage;

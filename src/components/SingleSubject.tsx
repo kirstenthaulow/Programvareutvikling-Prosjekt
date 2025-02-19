@@ -6,13 +6,14 @@ import './uploadFileButton.css';
 
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
-  const [pdfs, setPdfs] = useState<{ name: string, isFavorited: boolean }[]>([]);
+  const [pdfs, setPdfs] = useState<{ name: string; isFavorited: boolean }[]>(
+    []
+  );
   const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchPdfs() {
-      const { data, error } = await supabase
-        .storage
+      const { data, error } = await supabase.storage
         .from('Notater')
         .list(`${course}`);
       if (error) {
@@ -28,7 +29,7 @@ const SingleSubjectPage = () => {
   }, [course]);
 
   const toggleFavorite = (fileName: string) => {
-    const updatedPdfs = pdfs.map(pdf =>
+    const updatedPdfs = pdfs.map((pdf) =>
       pdf.name === fileName ? { ...pdf, isFavorited: !pdf.isFavorited } : pdf
     );
     setPdfs(updatedPdfs);
@@ -37,20 +38,27 @@ const SingleSubjectPage = () => {
   return (
     <div>
       <h1>{course}</h1>
-      <button 
-        className="uploadFileButton" 
-        onClick={() => navigate(`/fileUpload/${course}`)} 
+      <button
+        className="uploadFileButton"
+        onClick={() => navigate(`/fileUpload/${course}`)}
         style={{ marginBottom: '20px' }}
       >
         Upload File
       </button>
       <div className="notesList">
         {pdfs.map((pdf, index) => (
-          <div key={index} className="subject" onClick={() => navigate(`/${course}/${pdf.name}`)}>
-            <Star isFavorited={pdf.isFavorited} onClick={(e) => {
-              e.stopPropagation();  // Forhindrer navigasjon når stjernen klikkes
-              toggleFavorite(pdf.name);
-            }} />
+          <div
+            key={index}
+            className="subject"
+            onClick={() => navigate(`/${course}/${pdf.name}`)}
+          >
+            <Star
+              isFavorited={pdf.isFavorited}
+              onClick={(e) => {
+                e.stopPropagation(); // Forhindrer navigasjon når stjernen klikkes
+                toggleFavorite(pdf.name);
+              }}
+            />
             {pdf.name}
           </div>
         ))}
