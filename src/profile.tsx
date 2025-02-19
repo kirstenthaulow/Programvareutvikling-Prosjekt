@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import supabase from "./supabase";
-import { Session } from "@supabase/supabase-js";
-import { useNavigate } from "react-router-dom";
-import "./profile.css"; // Husk å lage en CSS-fil
+import { useEffect, useState } from 'react';
+import supabase from './supabase';
+import { Session } from '@supabase/supabase-js';
+import { useNavigate } from 'react-router-dom';
+import './profile.css'; // Husk å lage en CSS-fil
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);
@@ -13,7 +13,9 @@ function Profile() {
       setSession(session);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
     });
 
@@ -21,7 +23,7 @@ function Profile() {
   }, []);
 
   if (!session) {
-    navigate("/login");
+    navigate('/login');
     return null;
   }
 
@@ -30,16 +32,18 @@ function Profile() {
       <h1>👤 Profile</h1>
       <p>Email: {session.user.email}</p>
       <div>
-          <h2> Shared notes </h2>
-          <div id="containerNotesAccount"> Your shared notes will be shown here </div>
+        <h2> Shared notes </h2>
+        <div id="containerNotesAccount">
+          {' '}
+          Your shared notes will be shown here{' '}
+        </div>
       </div>
-      <button onClick={() => supabase.auth.signOut().then(() => navigate("/login"))}>
+      <button
+        onClick={() => supabase.auth.signOut().then(() => navigate('/login'))}
+      >
         Log Out
       </button>
-
-      
     </div>
-    
   );
 }
 

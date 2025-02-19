@@ -1,4 +1,4 @@
-import SingleSubject from "./components/SingleSubject";
+import SingleSubject from './components/SingleSubject';
 import { useParams, useNavigate } from 'react-router-dom';
 
 function SingleSubjectPage() {
@@ -17,7 +17,6 @@ function SingleSubjectPage() {
       </button>
       <SingleSubject />
     </div>
-    
   );
 }
 

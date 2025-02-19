@@ -28,7 +28,9 @@ const SingleSubjectPage = () => {
           console.error('Error fetching favorites:', error);
           return [];
         }
-        return data.map((favorite: { product_id: string }) => favorite.product_id);
+        return data.map(
+          (favorite: { product_id: string }) => favorite.product_id
+        );
       }
     } catch (error) {
       console.error('Unexpected error:', error);
@@ -45,25 +47,28 @@ const SingleSubjectPage = () => {
     return data;
   }, []);
 
-  const fetchData = useCallback(async (course: string) => {
-    try {
-      const [filesData, favoritedFiles] = await Promise.all([
-        fetchFiles(course),
-        fetchFavorited(),
-      ]);
+  const fetchData = useCallback(
+    async (course: string) => {
+      try {
+        const [filesData, favoritedFiles] = await Promise.all([
+          fetchFiles(course),
+          fetchFavorited(),
+        ]);
 
-      if (filesData && favoritedFiles) {
-        setFiles(
-          filesData.map((file: FileObject) => ({
-            ...file,
-            isFavorited: favoritedFiles.includes(file.id),
-          }))
-        );
+        if (filesData && favoritedFiles) {
+          setFiles(
+            filesData.map((file: FileObject) => ({
+              ...file,
+              isFavorited: favoritedFiles.includes(file.id),
+            }))
+          );
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
       }
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    }
-  }, [fetchFiles, fetchFavorited]);
+    },
+    [fetchFiles, fetchFavorited]
+  );
 
   useEffect(() => {
     if (course) {
@@ -74,28 +79,34 @@ const SingleSubjectPage = () => {
   const toggleFavorite = (fileName: string) => {
     setFiles((prevFiles) =>
       prevFiles.map((file) =>
-        file.name === fileName ? { ...file, isFavorited: !file.isFavorited } : file
+        file.name === fileName
+          ? { ...file, isFavorited: !file.isFavorited }
+          : file
       )
     );
   };
 
   return (
-      <div className="notesList">
-        {files.map((file, index) => (
-          <div key={index} className="subject" onClick={() => navigate(`/${course}/${file.name}`)}>
-            <Star
-              isFavorited={file.isFavorited}
-              course={course || ''}
-              file={file.name}
-              onClick={(e) => {
-                e.stopPropagation(); // Prevent navigation when the star is clicked
-                toggleFavorite(file.name);
-              }}
-            />
-            {file.name}
-          </div>
-        ))}
-      </div>
+    <div className="notesList">
+      {files.map((file, index) => (
+        <div
+          key={index}
+          className="subject"
+          onClick={() => navigate(`/${course}/${file.name}`)}
+        >
+          <Star
+            isFavorited={file.isFavorited}
+            course={course || ''}
+            file={file.name}
+            onClick={(e) => {
+              e.stopPropagation(); // Prevent navigation when the star is clicked
+              toggleFavorite(file.name);
+            }}
+          />
+          {file.name}
+        </div>
+      ))}
+    </div>
   );
 };
 

@@ -10,7 +10,9 @@ interface StarProps {
 }
 
 const Star: React.FC<StarProps> = ({ isFavorited, course, file, onClick }) => {
-  const handleClick = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  const handleClick = async (
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>
+  ) => {
     e.stopPropagation();
     onClick(e);
 
@@ -18,7 +20,9 @@ const Star: React.FC<StarProps> = ({ isFavorited, course, file, onClick }) => {
       const user = await supabase.auth.getUser();
       const userId = user.data.user?.id;
 
-      const fileInfo = await supabase.storage.from("Notater").info(`${course}/${file}`);
+      const fileInfo = await supabase.storage
+        .from('Notater')
+        .info(`${course}/${file}`);
       const fileId = fileInfo.data?.id;
 
       if (userId && fileId) {
@@ -28,21 +32,19 @@ const Star: React.FC<StarProps> = ({ isFavorited, course, file, onClick }) => {
             .delete()
             .eq('user_id', userId)
             .eq('product_id', fileId);
-  
+
           if (error) {
             console.error('Error deleting favorite:', error);
-          } 
+          }
         } else {
-          const { error } = await supabase
-          .from('Favorites')
-          .insert({
+          const { error } = await supabase.from('Favorites').insert({
             user_id: userId,
             product_id: fileId,
           });
-  
+
           if (error) {
             console.error('Error inserting favorite:', error);
-          } 
+          }
         }
       }
     } catch (error) {
@@ -51,7 +53,10 @@ const Star: React.FC<StarProps> = ({ isFavorited, course, file, onClick }) => {
   };
 
   return (
-    <button onClick={handleClick} style={{ border: 'none', background: 'none', cursor: 'pointer' }}>
+    <button
+      onClick={handleClick}
+      style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+    >
       <FaStar color={isFavorited ? 'gold' : 'gray'} size={24} />
     </button>
   );

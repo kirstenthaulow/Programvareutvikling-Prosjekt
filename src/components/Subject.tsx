@@ -3,18 +3,15 @@ import supabase from '../supabase';
 import { useNavigate } from 'react-router-dom';
 
 const Subject = () => {
-  const [courses, setCourses] = useState<string[]>([]);  // Oppdatert for å håndtere objekter
+  const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
   const navigate = useNavigate();
 
   async function fetchFolderList() {
-    const { data, error } = await supabase
-      .storage
-      .from('Notater')
-      .list('', {
-        limit: 100,
-        offset: 0,
-        sortBy: { column: 'name', order: 'asc' },
-      });
+    const { data, error } = await supabase.storage.from('Notater').list('', {
+      limit: 100,
+      offset: 0,
+      sortBy: { column: 'name', order: 'asc' },
+    });
     if (error) {
       console.error('error', error);
       return [];
@@ -26,7 +23,7 @@ const Subject = () => {
   useEffect(() => {
     fetchFolderList().then((data) => {
       if (data) {
-        setCourses(data.map(folder => folder.name));
+        setCourses(data.map((folder) => folder.name));
       }
     });
   }, []);
@@ -35,7 +32,11 @@ const Subject = () => {
     <div>
       <div className="notesList">
         {courses.map((course, index) => (
-          <div key={index} className="subject" onClick={() => navigate(`/${course}`)}>
+          <div
+            key={index}
+            className="subject"
+            onClick={() => navigate(`/${course}`)}
+          >
             {course}
           </div>
         ))}
