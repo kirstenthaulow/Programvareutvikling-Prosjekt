@@ -1,16 +1,14 @@
 import { useState, ChangeEvent, FormEvent } from "react";
+import { useParams, useNavigate } from 'react-router-dom';
 import "./login.css";
 import supabase from "./supabase";
 import "./fileUpload.css"; 
 
 function FileUpload() {
+    const { course } = useParams<{ course: string }>();
     const [file, setFile] = useState<File | null>(null);
     const [fileName, setFileName] = useState<string>("No file chosen");
-    var course = "TDT4140";
-
-    const handleCourseChange = (event: ChangeEvent<HTMLSelectElement>) => {
-        course = event.target.value;
-    }
+    const navigate = useNavigate();
 
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files.length > 0) {
@@ -35,6 +33,7 @@ function FileUpload() {
                 console.error("Upload failed:", error.message);
             } else {
                 console.log("Upload success:", data);
+                navigate(`/${course}`);
             }
         } catch (error) {
             console.error("Unexpected error:", error);

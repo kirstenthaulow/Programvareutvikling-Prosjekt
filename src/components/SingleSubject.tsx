@@ -31,7 +31,7 @@ const SingleSubjectPage = () => {
       <h1> {course}</h1>
       <button 
         className="uploadFileButton" 
-        onClick={() => navigate("/fileUpload")} 
+        onClick={() => navigate(`/fileUpload/${course}`)} 
         style={{ marginBottom: '20px' }}
         
       >
