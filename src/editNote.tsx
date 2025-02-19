@@ -1,44 +1,69 @@
-import { useParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { getUser, getFile } from './supabase';
-import { User } from '@supabase/supabase-js';
-import { Camelize, FileObjectV2 } from '@supabase/storage-js';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useState, ChangeEvent, FormEvent } from 'react';
+import { deleteFile } from './supabase';
+import supabase from './supabase';
 
 function EditNote() {
   const { course: courseName } = useParams<{ course: string }>();
   const { file: fileName } = useParams<{ file: string }>();
-  const [user, setUser] = useState<User>();
-  const [file, setFileData] = useState<Camelize<FileObjectV2> | null>(null);
+  const navigate = useNavigate();
+  const [file, setFile] = useState<File | null>(null);
 
-  useEffect(() => {
-    async function fetchUser() {
-      const userData = await getUser();
-      if (userData) {
-        setUser(userData.user);
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files.length > 0) {
+      setFile(event.target.files[0]); // Store the selected file
+    }
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!file || !courseName || !fileName) {
+      console.log("No file selected");
+      return;
+    }
+
+    try {
+      const { data, error } = await supabase.storage
+        .from("Notater")
+        .upload(`${courseName}/${file.name}`, file);
+
+      if (error) {
+        console.error("Upload failed:", error.message);
+      } else {
+        await deleteFile(courseName, fileName);
+        navigate(`/${courseName}`);
+        console.log("Upload success:", data);
       }
+    } catch (error) {
+      console.error("Unexpected error:", error);
     }
+  };
 
-    async function fetchFile() {
-      if (!courseName || !fileName) return;
-      const fileData = await getFile(courseName, fileName);
-      if (fileData) {
-        setFileData(fileData);
-      } 
-    }
-
-    fetchUser();
-    fetchFile();
-  }, [courseName, fileName]);
-  
-  console.log(file);
   return (
     <div>
       <h1>Edit Note</h1>
       <p>Course: {courseName}</p>
       <p>File: {fileName}</p>
-      {user && <p>User: {user.email}</p>}
-      {file && <p>File Data: {JSON.stringify(file)}</p>}
-      <button>Delete user</button>
+      <button
+        onClick={async () => {
+          if (courseName && fileName) {
+            await deleteFile(courseName, fileName);
+            console.log(`Deleted '${fileName}' from '${courseName}'`);
+          } else {
+            console.error("No course or file name provided");
+          }
+          navigate(`/${courseName}`);
+        }}
+      >
+        Delete File
+      </button>
+
+      <div>
+        <form onSubmit={handleSubmit}>
+          <input type="file" onChange={handleFileChange} />
+          <input type="submit" value="Upload File" />
+        </form>
+      </div>
     </div>
   );
 }

@@ -22,5 +22,16 @@ async function getFile(course: string, file: string) {
     }
 }
 
+async function deleteFile(course: string, file: string) {
+    const { data, error } = await supabase.storage
+        .from('Notater')
+        .remove([`${course}/${file}`]);
+    if (error) {
+        console.error('Error deleting file:', error);
+    } else {
+        console.log(data);
+    }
+}
+
 export default supabase
-export { getUser, getFile }
+export { getUser, getFile, deleteFile }
