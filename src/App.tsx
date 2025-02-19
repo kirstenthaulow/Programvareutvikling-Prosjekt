@@ -4,6 +4,7 @@ import CourcesPage from "./courcesPage";
 import SingleSubjectPage from "./SingleSubjectPage";
 import FileUpload from "./fileUpload";
 import Profile from "./profile";
+import FavoritesPage from "./favoritesPage";
 import ProfileButton from "./components/ProfileButton";
 import NavigateBar from "./components/NavigateBar"; 
 function App() {
@@ -31,6 +32,8 @@ function AppContent() {
         <Route path="/courcesPage" element={<CourcesPage />} />
         <Route path="/fileUpload" element={<FileUpload />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/favoritesPage" element={<FavoritesPage />} />
+
       </Routes>
     </div>
   );
