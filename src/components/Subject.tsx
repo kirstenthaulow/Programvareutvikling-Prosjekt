@@ -3,7 +3,7 @@ import supabase from '../supabase';
 import { useNavigate } from 'react-router-dom';
 
 const Subject = () => {
-  const [courses, setCourses] = useState<any[]>([]); // Oppdatert for å håndtere objekter
+  const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
   const navigate = useNavigate();
 
   async function fetchFolderList() {
