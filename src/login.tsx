@@ -33,7 +33,7 @@ function Login() {
   if (!session) {
     return (
       <div className="login-container">
-        <h1 className="welcome-text">Welcome to Notes!</h1>
+        <h1 className="welcome-text">Welcome to CookBook!</h1>
         <div className="auth-container">
           <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />
         </div>

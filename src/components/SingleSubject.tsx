@@ -76,16 +76,6 @@ const SingleSubjectPage = () => {
     }
   }, [course, fetchData]);
 
-  const toggleFavorite = (fileName: string) => {
-    setFiles((prevFiles) =>
-      prevFiles.map((file) =>
-        file.name === fileName
-          ? { ...file, isFavorited: !file.isFavorited }
-          : file
-      )
-    );
-  };
-
   return (
     <div className="notesList">
       {files.map((file, index) => (
@@ -98,9 +88,16 @@ const SingleSubjectPage = () => {
             isFavorited={file.isFavorited}
             course={course || ''}
             file={file.name}
-            onClick={(e) => {
-              e.stopPropagation(); // Prevent navigation when the star is clicked
-              toggleFavorite(file.name);
+            onToggle={(isFavorited) => {
+              // The isFavorited is passed from the star callback function
+              // and is NOT the same as the isFavorited from the file object
+              // equal to the isFavorited prop passed to the Star component.
+              // They just have the same name.
+              setFiles((prevFiles) =>
+                prevFiles.map((f) =>
+                  f.name === file.name ? { ...f, isFavorited } : f
+                )
+              );
             }}
           />
           {file.name}

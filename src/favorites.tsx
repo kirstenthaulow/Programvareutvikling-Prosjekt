@@ -1,11 +1,13 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import supabase from './supabase';
 import { FileObject } from '@supabase/storage-js';
 import { FileObjectWithFavorite } from './types/global';
-import { toggleFavorite } from './utils/favorites';
+import Star from './components/Star';
 
 const Favorites = () => {
   const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
+  const navigate = useNavigate();
 
   const fetchFavorited = useCallback(async () => {
     try {
@@ -100,26 +102,32 @@ const Favorites = () => {
     fetchData();
   }, [fetchData]);
 
-  const handleUnfavorite = async (file: FileObjectWithFavorite) => {
-    try {
-      await toggleFavorite(file.isFavorited, file.course, file.name);
-      setFiles((prevFiles) => prevFiles.filter((f) => f.id !== file.id));
-    } catch (error) {
-      console.error('Error unfavoriting file:', error);
-    }
-  };
-
   return (
     <div>
       <h1>Favorites</h1>
-      <ul className="notesList">
-        {files.map((file) => (
-          <li key={file.id} className="subject">
+      <div className="notesList">
+        {files.map((file, index) => (
+          <div
+            key={index}
+            className="subject"
+            onClick={() => navigate(`/${file.course}/${file.name}`)}
+          >
+            <Star
+              isFavorited={file.isFavorited}
+              course={file.course || ''}
+              file={file.name}
+              onToggle={(isFavorited) => {
+                if (!isFavorited) {
+                  setFiles((prevFiles) =>
+                    prevFiles.filter((f) => f.name !== file.name)
+                  );
+                }
+              }}
+            />
             {file.name}
-            <button onClick={() => handleUnfavorite(file)}>Unfavorite</button>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };

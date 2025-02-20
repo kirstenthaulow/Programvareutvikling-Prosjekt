@@ -6,16 +6,16 @@ interface StarProps {
   isFavorited: boolean;
   course: string;
   file: string;
-  onClick: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  onToggle: (isFavorited: boolean) => void;
 }
 
-const Star: React.FC<StarProps> = ({ isFavorited, course, file, onClick }) => {
+const Star: React.FC<StarProps> = ({ isFavorited, course, file, onToggle }) => {
   const handleClick = async (
     e: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => {
     e.stopPropagation();
-    onClick(e);
     await toggleFavorite(isFavorited, course, file);
+    onToggle(!isFavorited);
   };
 
   return (
