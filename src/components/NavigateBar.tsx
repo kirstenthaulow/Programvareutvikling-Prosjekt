@@ -11,7 +11,7 @@ function NavigateBar() {
       <button id="homeButton" onClick={() => navigate('/courcesPage')}>
         <Home size={30} />{' '}
       </button>
-      <button className="favButton" onClick={() => navigate('/courcesPage')}>
+      <button className="favButton" onClick={() => navigate('/favorites')}>
         {' '}
         <Star size={20} id="star" /> Favorites{' '}
       </button>

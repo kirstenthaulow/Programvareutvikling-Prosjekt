@@ -4,10 +4,7 @@ import supabase from '../supabase';
 import Star from './Star';
 import './uploadFileButton.css';
 import { FileObject } from '@supabase/storage-js';
-
-interface FileObjectWithFavorite extends FileObject {
-  isFavorited: boolean;
-}
+import { FileObjectWithFavorite } from '../types/global';
 
 const SingleSubjectPage = () => {
   const { course } = useParams<{ course: string }>();
@@ -44,7 +41,10 @@ const SingleSubjectPage = () => {
       console.error('Error fetching files:', error);
       return [];
     }
-    return data;
+    return data.map((file: FileObject) => ({
+      ...file,
+      course,
+    }));
   }, []);
 
   const fetchData = useCallback(
@@ -57,7 +57,7 @@ const SingleSubjectPage = () => {
 
         if (filesData && favoritedFiles) {
           setFiles(
-            filesData.map((file: FileObject) => ({
+            filesData.map((file) => ({
               ...file,
               isFavorited: favoritedFiles.includes(file.id),
             }))
