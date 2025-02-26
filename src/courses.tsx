@@ -2,7 +2,7 @@ import Subject from './components/Subject';
 import NavigateBar from './components/NavigateBar';
 import HeaderCourses from './components/HeaderCourses';
 
-function CourcesPage() {
+function CoursesPage() {
   return (
     <>
       <NavigateBar />
@@ -12,4 +12,4 @@ function CourcesPage() {
   );
 }
 
-export default CourcesPage;
+export default CoursesPage;
