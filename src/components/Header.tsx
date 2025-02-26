@@ -1,9 +1,9 @@
-import './NavigateBar.css';
+import './Header.css';
 import { useNavigate } from 'react-router-dom';
 import { Home, Star } from 'lucide-react';
 import ProfileButton from './ProfileButton';
 
-function NavigateBar() {
+function Header() {
   const navigate = useNavigate();
 
   return (
@@ -20,4 +20,4 @@ function NavigateBar() {
   );
 }
 
-export default NavigateBar;
+export default Header;

@@ -1,12 +1,11 @@
 import Subject from './components/Subject';
-import NavigateBar from './components/NavigateBar';
-import HeaderCourses from './components/HeaderCourses';
+import Header from './components/Header';
 
 function CoursesPage() {
   return (
     <>
-      <NavigateBar />
-      <HeaderCourses />
+      <Header />
+      <h1 className="header">Available Courses</h1>
       <Subject />
     </>
   );
