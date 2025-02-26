@@ -101,7 +101,7 @@ function SingleCourse() {
                 course={course || ''}
                 file={file.name}
                 onToggle={(isFavorited) => {
-                  // The isFavorited is passed from the star callback function
+                  // The isFavorited argument is passed from the star callback function
                   // and is NOT the same as the isFavorited from the file object
                   // equal to the isFavorited prop passed to the Star component.
                   // They just have the same name.

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import supabase from './supabase';
-import { Session } from '@supabase/supabase-js';
 import { useNavigate } from 'react-router-dom';
-import './profile.css'; // Husk å lage en CSS-fil
+import { Session } from '@supabase/supabase-js';
 import Header from './components/Header';
+import supabase from './supabase';
+import './profile.css';
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);

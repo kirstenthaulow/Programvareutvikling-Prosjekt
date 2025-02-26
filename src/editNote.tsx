@@ -2,8 +2,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { deleteFile } from './supabase';
 import supabase from './supabase';
-import './editNote.css';
 import Header from './components/Header';
+import './editNote.css';
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{

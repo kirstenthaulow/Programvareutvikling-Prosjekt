@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import supabase from './supabase';
 import { FileObject } from '@supabase/storage-js';
 import { FileObjectWithFavorite } from './types/global';
+import supabase from './supabase';
 import Star from './components/Star';
 import Header from './components/Header';
 
