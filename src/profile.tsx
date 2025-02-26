@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import supabase from './supabase';
-import { Session } from '@supabase/supabase-js';
 import { useNavigate } from 'react-router-dom';
-import './profile.css'; // Husk å lage en CSS-fil
+import { Session } from '@supabase/supabase-js';
+import Header from './components/Header';
+import supabase from './supabase';
+import './profile.css';
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);
@@ -28,22 +29,25 @@ function Profile() {
   }
 
   return (
-    <div className="profile-container">
-      <h1>👤 Profile</h1>
-      <p>Email: {session.user.email}</p>
-      <div>
-        <h2> Shared notes </h2>
-        <div id="containerNotesAccount">
-          {' '}
-          Your shared notes will be shown here{' '}
+    <>
+      <Header />
+      <div className="profile-container">
+        <h1>👤 Profile</h1>
+        <p>Email: {session.user.email}</p>
+        <div>
+          <h2> Shared notes </h2>
+          <div id="containerNotesAccount">
+            {' '}
+            Your shared notes will be shown here{' '}
+          </div>
         </div>
+        <button
+          onClick={() => supabase.auth.signOut().then(() => navigate('/login'))}
+        >
+          Log Out
+        </button>
       </div>
-      <button
-        onClick={() => supabase.auth.signOut().then(() => navigate('/login'))}
-      >
-        Log Out
-      </button>
-    </div>
+    </>
   );
 }
 

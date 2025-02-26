@@ -1,12 +1,13 @@
+import Header from './components/Header';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
-import supabase from '../supabase';
-import Star from './Star';
-import './uploadFileButton.css';
+import supabase from './supabase';
+import Star from './components/Star';
+import './components/uploadFileButton.css';
 import { FileObject } from '@supabase/storage-js';
-import { FileObjectWithFavorite } from '../types/global';
+import { FileObjectWithFavorite } from './types/global';
 
-const SingleSubjectPage = () => {
+function Notes() {
   const { course } = useParams<{ course: string }>();
   const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
   const navigate = useNavigate();
@@ -77,34 +78,47 @@ const SingleSubjectPage = () => {
   }, [course, fetchData]);
 
   return (
-    <div className="notesList">
-      {files.map((file, index) => (
-        <div
-          key={index}
-          className="subject"
-          onClick={() => navigate(`/${course}/${file.name}`)}
+    <>
+      <Header />
+      <div>
+        <h1>{course}</h1>
+        <button
+          className="uploadFileButton"
+          onClick={() => navigate(`/fileUpload/${course}`)}
+          style={{ marginBottom: '20px' }}
         >
-          <Star
-            isFavorited={file.isFavorited}
-            course={course || ''}
-            file={file.name}
-            onToggle={(isFavorited) => {
-              // The isFavorited is passed from the star callback function
-              // and is NOT the same as the isFavorited from the file object
-              // equal to the isFavorited prop passed to the Star component.
-              // They just have the same name.
-              setFiles((prevFiles) =>
-                prevFiles.map((f) =>
-                  f.name === file.name ? { ...f, isFavorited } : f
-                )
-              );
-            }}
-          />
-          {file.name}
+          Upload File
+        </button>
+        <div className="notesList">
+          {files.map((file, index) => (
+            <div
+              key={index}
+              className="subject"
+              onClick={() => navigate(`/${course}/${file.name}`)}
+            >
+              <Star
+                isFavorited={file.isFavorited}
+                course={course || ''}
+                file={file.name}
+                onToggle={(isFavorited) => {
+                  // The isFavorited argument is passed from the star callback function
+                  // and is NOT the same as the isFavorited from the file object
+                  // equal to the isFavorited prop passed to the Star component.
+                  // They just have the same name.
+                  setFiles((prevFiles) =>
+                    prevFiles.map((f) =>
+                      f.name === file.name ? { ...f, isFavorited } : f
+                    )
+                  );
+                }}
+              />
+              {file.name}
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    </>
   );
-};
+}
 
-export default SingleSubjectPage;
+export default Notes;

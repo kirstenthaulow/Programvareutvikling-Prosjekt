@@ -1,14 +1,3 @@
-/* Sørg for at hele skjermen brukes */
-html, body {
-  height: 100%;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #f4f4f4;
-  font-family: Arial, sans-serif;
-}
-
 /* Sentrer hovedcontainer */
 .login-container {
   display: flex;

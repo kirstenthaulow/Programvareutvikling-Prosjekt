@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import supabase from './supabase';
 import { FileObject } from '@supabase/storage-js';
 import { FileObjectWithFavorite } from './types/global';
+import supabase from './supabase';
 import Star from './components/Star';
+import Header from './components/Header';
 
 const Favorites = () => {
   const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
@@ -103,32 +104,35 @@ const Favorites = () => {
   }, [fetchData]);
 
   return (
-    <div>
-      <h1>Favorites</h1>
-      <div className="notesList">
-        {files.map((file, index) => (
-          <div
-            key={index}
-            className="subject"
-            onClick={() => navigate(`/${file.course}/${file.name}`)}
-          >
-            <Star
-              isFavorited={file.isFavorited}
-              course={file.course || ''}
-              file={file.name}
-              onToggle={(isFavorited) => {
-                if (!isFavorited) {
-                  setFiles((prevFiles) =>
-                    prevFiles.filter((f) => f.name !== file.name)
-                  );
-                }
-              }}
-            />
-            {file.name}
-          </div>
-        ))}
+    <>
+      <Header />
+      <div className="profile-container">
+        <h1>Favorites</h1>
+        <div className="notesList">
+          {files.map((file, index) => (
+            <div
+              key={index}
+              className="subject"
+              onClick={() => navigate(`/${file.course}/${file.name}`)}
+            >
+              <Star
+                isFavorited={file.isFavorited}
+                course={file.course || ''}
+                file={file.name}
+                onToggle={(isFavorited) => {
+                  if (!isFavorited) {
+                    setFiles((prevFiles) =>
+                      prevFiles.filter((f) => f.name !== file.name)
+                    );
+                  }
+                }}
+              />
+              {file.name}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

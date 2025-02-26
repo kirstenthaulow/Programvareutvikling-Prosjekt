@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
-import supabase from '../supabase';
 import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import Header from './components/Header';
+import supabase from './supabase';
 
-const Subject = () => {
+function CoursesPage() {
   const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
   const navigate = useNavigate();
 
@@ -29,20 +30,24 @@ const Subject = () => {
   }, []);
 
   return (
-    <div>
-      <div className="notesList">
-        {courses.map((course, index) => (
-          <div
-            key={index}
-            className="subject"
-            onClick={() => navigate(`/${course}`)}
-          >
-            {course}
-          </div>
-        ))}
+    <>
+      <Header />
+      <h1 className="header">Available Courses</h1>
+      <div>
+        <div className="notesList">
+          {courses.map((course, index) => (
+            <div
+              key={index}
+              className="subject"
+              onClick={() => navigate(`/${course}`)}
+            >
+              {course}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
-};
+}
 
-export default Subject;
+export default CoursesPage;
