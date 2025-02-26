@@ -20,7 +20,7 @@ nav {
 }
 
 #star{
-    color: orange;
+    color: rgb(255, 0, 47);
     position: fixed;
     right: 210px;
     top: 20px;
@@ -38,11 +38,11 @@ nav {
 }
 
 .favButton:hover{
-    color: orange;
+    color: rgb(255, 0, 47);
     cursor: pointer;
     transition: background-color 0.2s ease-in-out;
 }
 
 .favButton:hover #star{
-    fill:orange
+    fill:rgb(255, 0, 47);
 }

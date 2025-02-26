@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FileObject } from '@supabase/storage-js';
 import { FileObjectWithFavorite } from './types/global';
 import supabase from './supabase';
-import Star from './components/Star';
+import Heart from './components/Heart';
 import Header from './components/Header';
 
 const Favorites = () => {
@@ -115,7 +115,7 @@ const Favorites = () => {
               className="subject"
               onClick={() => navigate(`/${file.course}/${file.name}`)}
             >
-              <Star
+              <Heart
                 isFavorited={file.isFavorited}
                 course={file.course || ''}
                 file={file.name}

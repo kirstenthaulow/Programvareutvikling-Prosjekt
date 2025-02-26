@@ -1,15 +1,15 @@
 import React from 'react';
-import { FaStar } from 'react-icons/fa';
+import { FaHeart } from 'react-icons/fa'; // Bytt ut FaStar med FaHeart
 import { toggleFavorite } from '../utils/favorites';
 
-interface StarProps {
+interface HeartProps {
   isFavorited: boolean;
   course: string;
   file: string;
   onToggle: (isFavorited: boolean) => void;
 }
 
-const Star: React.FC<StarProps> = ({ isFavorited, course, file, onToggle }) => {
+const Heart: React.FC<HeartProps> = ({ isFavorited, course, file, onToggle }) => {
   const handleClick = async (
     e: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => {
@@ -23,9 +23,9 @@ const Star: React.FC<StarProps> = ({ isFavorited, course, file, onToggle }) => {
       onClick={handleClick}
       style={{ border: 'none', background: 'none', cursor: 'pointer' }}
     >
-      <FaStar color={isFavorited ? 'gold' : 'gray'} size={24} />
+      <FaHeart color={isFavorited ? 'red' : 'gray'} size={24} />
     </button>
   );
 };
 
-export default Star;
+export default Heart;
