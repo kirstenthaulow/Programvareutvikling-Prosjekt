@@ -3,6 +3,7 @@ import { useState, ChangeEvent, FormEvent } from 'react';
 import { deleteFile } from './supabase';
 import supabase from './supabase';
 import './editNote.css';
+import Header from './components/Header';
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{
@@ -43,53 +44,56 @@ function EditNote() {
   };
 
   return (
-    <div className="editNoteContainer">
-      <h1 className="editNoteHeader">Edit Note</h1>
-      <p className="editNoteP">
-        <strong>Course:</strong> {courseName}
-      </p>
-      <p className="editNoteFile">
-        <strong>File:</strong> {fileName}
-      </p>
-      <button
-        className="openFileButton"
-        onClick={() => {
-          const { data } = supabase.storage
-            .from('Notater')
-            .getPublicUrl(`${courseName}/${fileName}`);
-          if (data) {
-            window.open(data.publicUrl, '_blank');
-          }
-        }}
-      >
-        Open File
-      </button>
-      <button
-        className="deleteFileButton"
-        onClick={async () => {
-          if (courseName && fileName) {
-            await deleteFile(courseName, fileName);
-            console.log(`Deleted '${fileName}' from '${courseName}'`);
-          } else {
-            console.error('No course or file name provided');
-          }
-          navigate(`/${courseName}`);
-        }}
-      >
-        Delete File
-      </button>
+    <>
+      <Header />
+      <div className="editNoteContainer">
+        <h1 className="editNoteHeader">Edit Note</h1>
+        <p className="editNoteP">
+          <strong>Course:</strong> {courseName}
+        </p>
+        <p className="editNoteFile">
+          <strong>File:</strong> {fileName}
+        </p>
+        <button
+          className="openFileButton"
+          onClick={() => {
+            const { data } = supabase.storage
+              .from('Notater')
+              .getPublicUrl(`${courseName}/${fileName}`);
+            if (data) {
+              window.open(data.publicUrl, '_blank');
+            }
+          }}
+        >
+          Open File
+        </button>
+        <button
+          className="deleteFileButton"
+          onClick={async () => {
+            if (courseName && fileName) {
+              await deleteFile(courseName, fileName);
+              console.log(`Deleted '${fileName}' from '${courseName}'`);
+            } else {
+              console.error('No course or file name provided');
+            }
+            navigate(`/${courseName}`);
+          }}
+        >
+          Delete File
+        </button>
 
-      <p className="replace">
-        {' '}
-        <strong>Replace file: </strong>
-      </p>
-      <div className="chooseFile">
-        <form onSubmit={handleSubmit}>
-          <input type="file" onChange={handleFileChange} />
-          <input className="submitEdit" type="submit" value="Upload File" />
-        </form>
+        <p className="replace">
+          {' '}
+          <strong>Replace file: </strong>
+        </p>
+        <div className="chooseFile">
+          <form onSubmit={handleSubmit}>
+            <input type="file" onChange={handleFileChange} />
+            <input className="submitEdit" type="submit" value="Upload File" />
+          </form>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
