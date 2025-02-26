@@ -7,7 +7,7 @@ import './components/uploadFileButton.css';
 import { FileObject } from '@supabase/storage-js';
 import { FileObjectWithFavorite } from './types/global';
 
-function SingleCourse() {
+function Notes() {
   const { course } = useParams<{ course: string }>();
   const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
   const navigate = useNavigate();
@@ -121,4 +121,4 @@ function SingleCourse() {
   );
 }
 
-export default SingleCourse;
+export default Notes;

@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Login from './login';
 import CoursesPage from './courses';
-import SingleCourse from './singleCourse';
+import SingleCourse from './notes';
 import FileUpload from './fileUpload';
 import Profile from './profile';
 import EditNote from './editNote';
