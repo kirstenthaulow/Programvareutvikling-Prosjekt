@@ -2,7 +2,7 @@ import Header from './components/Header';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import supabase from './supabase';
-import Star from './components/Star';
+import Heart from './components/Heart';
 import './components/uploadFileButton.css';
 import { FileObject } from '@supabase/storage-js';
 import { FileObjectWithFavorite } from './types/global';
@@ -96,14 +96,14 @@ function Notes() {
               className="subject"
               onClick={() => navigate(`/${course}/${file.name}`)}
             >
-              <Star
+              <Heart
                 isFavorited={file.isFavorited}
                 course={course || ''}
                 file={file.name}
                 onToggle={(isFavorited) => {
-                  // The isFavorited argument is passed from the star callback function
+                  // The isFavorited argument is passed from the heart callback function
                   // and is NOT the same as the isFavorited from the file object
-                  // equal to the isFavorited prop passed to the Star component.
+                  // equal to the isFavorited prop passed to the Heart component.
                   // They just have the same name.
                   setFiles((prevFiles) =>
                     prevFiles.map((f) =>

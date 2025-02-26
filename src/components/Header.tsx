@@ -1,6 +1,6 @@
 import './Header.css';
 import { useNavigate } from 'react-router-dom';
-import { Home, Star } from 'lucide-react';
+import { Home, Heart } from 'lucide-react';
 import ProfileButton from './ProfileButton';
 
 function Header() {
@@ -13,7 +13,7 @@ function Header() {
       </button>
       <button className="favButton" onClick={() => navigate('/favorites')}>
         {' '}
-        <Star size={20} id="star" /> Favorites{' '}
+        <Heart size={20} id="star" /> Favorites{' '}
       </button>
       <ProfileButton />
     </nav>
