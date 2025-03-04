@@ -1,107 +1,22 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileObject } from '@supabase/storage-js';
-import { FileObjectWithFavorite } from './types/global';
-import supabase from './supabase';
+import { Favorite } from './types/global';
+import { getFavorited } from './utils/supabase';
 import Heart from './components/Heart';
 import Header from './components/Header';
 
 const Favorites = () => {
-  const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
+  const [files, setFiles] = useState<Favorite[]>([]);
   const navigate = useNavigate();
 
-  const fetchFavorited = useCallback(async () => {
-    try {
-      const user = await supabase.auth.getUser();
-      const userId = user.data.user?.id;
-
-      if (!userId) {
-        console.error('User not authenticated');
-        return [];
-      }
-
-      const { data, error } = await supabase
-        .from('Favorites')
-        .select('product_id')
-        .eq('user_id', userId);
-
-      if (error) {
-        throw new Error(`Error fetching favorites: ${error.message}`);
-      }
-
-      return data.map(
-        (favorite: { product_id: string }) => favorite.product_id
-      );
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  }, []);
-
-  const fetchFolders = useCallback(async () => {
-    try {
-      const { data, error } = await supabase.storage.from('Notater').list('');
-
-      if (error) {
-        throw new Error(`Error fetching folders: ${error.message}`);
-      }
-
-      return data.map((folder: { name: string }) => folder.name);
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  }, []);
-
-  const fetchFiles = useCallback(async (course: string) => {
-    try {
-      const { data, error } = await supabase.storage
-        .from('Notater')
-        .list(course);
-
-      if (error) {
-        throw new Error(`Error fetching files: ${error.message}`);
-      }
-
-      return data.map((file: FileObject) => ({
-        ...file,
-        course,
-      }));
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  }, []);
-
-  const fetchData = useCallback(async () => {
-    try {
-      const [folders, favoritedFiles] = await Promise.all([
-        fetchFolders(),
-        fetchFavorited(),
-      ]);
-
-      const filesData = await Promise.all(
-        folders.map((folder: string) => fetchFiles(folder))
-      ).then((data) => data.flat());
-
-      if (filesData && favoritedFiles) {
-        setFiles(
-          filesData
-            .filter((file) => favoritedFiles.includes(file.id))
-            .map((file) => ({
-              ...file,
-              isFavorited: true,
-            }))
-        );
-      }
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    }
-  }, [fetchFolders, fetchFavorited, fetchFiles]);
-
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    const fetchFavoritedFiles = async () => {
+      const favoritedFiles = await getFavorited();
+      setFiles(favoritedFiles);
+    };
+
+    fetchFavoritedFiles();
+  }, []);
 
   return (
     <>
@@ -113,11 +28,11 @@ const Favorites = () => {
             <div
               key={index}
               className="subject"
-              onClick={() => navigate(`/${file.course}/${file.name}`)}
+              onClick={() => navigate(`/${file.course_id}/${file.name}`)}
             >
               <Heart
-                isFavorited={file.isFavorited}
-                course={file.course || ''}
+                isFavorited={true}
+                course={file.course_id}
                 file={file.name}
                 onToggle={(isFavorited) => {
                   if (!isFavorited) {
