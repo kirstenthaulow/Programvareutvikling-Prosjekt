@@ -1,7 +1,7 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './login.css';
-import supabase from './supabase';
+import supabase from './utils/supabase';
 import './fileUpload.css';
 
 function FileUpload() {
