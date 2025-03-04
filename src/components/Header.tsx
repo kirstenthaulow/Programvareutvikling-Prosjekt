@@ -8,14 +8,14 @@ function Header() {
 
   return (
     <nav>
-      <button id="homeButton" onClick={() => navigate('/courcesPage')}>
+      {/* <button id="homeButton" onClick={() => navigate('/courcesPage')}>
         <Home size={30} />{' '}
       </button>
       <button className="favButton" onClick={() => navigate('/favorites')}>
         {' '}
         <Heart size={20} id="star" /> Favorites{' '}
       </button>
-      <ProfileButton />
+      <ProfileButton /> */}
     </nav>
   );
 }
