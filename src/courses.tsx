@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import supabase from './supabase';
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
 
 function CoursesPage() {
   const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
