@@ -11,43 +11,6 @@ function Notes() {
   const [files, setFiles] = useState<FileObjectWithFavorite[]>([]);
   const navigate = useNavigate();
 
-  // const fetchFavorited = useCallback(async () => {
-  //   try {
-  //     const user = await supabase.auth.getUser();
-  //     const userId = user.data.user?.id;
-
-  //     if (userId) {
-  //       const { data, error } = await supabase
-  //         .from('Favorites')
-  //         .select('product_id')
-  //         .eq('user_id', userId)
-  //         .eq('course_id', course);
-  //       if (error) {
-  //         console.error('Error fetching favorites:', error);
-  //         return [];
-  //       }
-  //       return data.map(
-  //         (favorite: { product_id: string }) => favorite.product_id
-  //       );
-  //     }
-  //   } catch (error) {
-  //     console.error('Unexpected error:', error);
-  //     return [];
-  //   }
-  // }, [course]);
-
-  // const fetchFiles = useCallback(async (course: string) => {
-  //   const { data, error } = await supabase.storage.from('Notater').list(course);
-  //   if (error) {
-  //     console.error('Error fetching files:', error);
-  //     return [];
-  //   }
-  //   return data.map((file: FileObject) => ({
-  //     ...file,
-  //     course,
-  //   }));
-  // }, []);
-
   const fetchData = useCallback(async (course: string) => {
     try {
       const [filesData, favoritedFiles] = await Promise.all([
