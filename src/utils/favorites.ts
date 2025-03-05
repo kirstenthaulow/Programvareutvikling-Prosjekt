@@ -1,4 +1,50 @@
-import supabase from './supabase';
+import { Favorite } from '@/types/global';
+import supabase, { getFileByID } from './supabase';
+
+// Get rows in the favorites table for the current user
+async function _getFavorited() {
+  try {
+    const user = await supabase.auth.getUser();
+    const userId = user.data.user?.id;
+
+    if (!userId) {
+      console.error('User not authenticated');
+      return [];
+    }
+
+    const { data, error } = await supabase
+      .from('Favorites')
+      .select('*')
+      .eq('user_id', userId);
+
+    if (error) {
+      throw new Error(`Error fetching favorites: ${error.message}`);
+    }
+
+    return data;
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+// Get the favorited files for the current user and a course
+async function getFavorited() {
+  const favorited = await _getFavorited();
+  const files = await Promise.all(
+    favorited.map(async (favorite: Favorite) => {
+      const fileInfo = await getFileByID(
+        favorite.course_id,
+        favorite.product_id
+      );
+      return {
+        ...favorite,
+        ...fileInfo,
+      };
+    })
+  );
+  return files;
+}
 
 const toggleFavorite = async (
   isFavorited: boolean,
@@ -42,4 +88,4 @@ const toggleFavorite = async (
   }
 };
 
-export { toggleFavorite };
+export { toggleFavorite, getFavorited };

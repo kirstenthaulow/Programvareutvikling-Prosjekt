@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Favorite } from './types/global';
-import { getFavorited } from './utils/supabase';
+import { getFavorited } from './utils/favorites';
 import Heart from './components/Heart';
 import Header from './components/Header';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
 
 const Favorites = () => {
   const [files, setFiles] = useState<Favorite[]>([]);
