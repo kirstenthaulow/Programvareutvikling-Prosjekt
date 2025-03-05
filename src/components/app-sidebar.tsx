@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { GalleryVerticalEnd, Minus, Plus } from 'lucide-react';
+import { GalleryVerticalEnd, Plus } from 'lucide-react';
 import supabase from '@/utils/supabase';
 
 import { SearchForm } from '@/components/search-form';
