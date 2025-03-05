@@ -6,6 +6,8 @@ import Header from './components/Header';
 import './editNote.css';
 // import { SidebarProvider } from '@/components/ui/sidebar';
 // import { AppSidebar } from '@/components/app-sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{

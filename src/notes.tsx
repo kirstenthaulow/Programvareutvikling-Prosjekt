@@ -5,9 +5,9 @@ import { getFavorited, getFiles } from './utils/supabase';
 import Heart from './components/Heart';
 //import './components/uploadFileButton.css';
 import { FileObjectWithFavorite } from './types/global';
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import NotesCard from "@/components/NotesCard";
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
+import NotesCard from '@/components/NotesCard';
 
 function Notes() {
   const { course } = useParams<{ course: string }>();
@@ -57,9 +57,9 @@ function Notes() {
         <div className="notesList ml-3.5">
           {files.map((file, index) => (
             <NotesCard
-                key={index}
-                notesName={file.name} 
-                onClick={() => navigate(`/${course}/${file.name}`)} 
+              key={index}
+              notesName={file.name}
+              onClick={() => navigate(`/${course}/${file.name}`)}
             >
               <Heart
                 isFavorited={file.isFavorited}
