@@ -54,12 +54,12 @@ function Notes() {
         >
           Upload File
         </button>
-        <div className="ml-3.5">
+        <div className="notesList ml-3.5">
           {files.map((file, index) => (
             <NotesCard
                 key={index}
                 notesName={file.name} 
-                onClick={() => navigate(`/${course}`)} 
+                onClick={() => navigate(`/${course}/${file.name}`)} 
             >
               <Heart
                 isFavorited={file.isFavorited}
