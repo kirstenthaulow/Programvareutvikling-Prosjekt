@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { GalleryVerticalEnd, Plus } from 'lucide-react';
+import { Plus, Home } from 'lucide-react';
 import supabase from '@/utils/supabase';
 
 import { SearchForm } from '@/components/search-form';
@@ -29,12 +29,15 @@ type NavItem = {
   items?: NavItem[];
 };
 
-// Eksempel på statisk navigasjon
 const staticNav: NavItem[] = [
   {
     title: 'Profile',
     url: '#',
     items: [
+      {
+        title: 'My profile',
+        url: '/profile',
+      },
       {
         title: 'Favorites',
         url: '/favorites',
@@ -47,9 +50,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const [courseItems, setCourseItems] = useState<NavItem[]>([]);
 
   useEffect(() => {
-    // Henter alle mapper (kurs) og tilhørende filer
     async function fetchCoursesWithFiles() {
-      // 1. Hent alle kursmapper fra bucketen
       const { data: folders, error: folderError } = await supabase.storage
         .from('Notater')
         .list('', {
@@ -62,7 +63,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         return;
       }
 
-      // 2. For hver mappe, hent filene
       const coursesWithFiles = await Promise.all(
         (folders || []).map(async (folder) => {
           const { data: files, error: fileError } = await supabase.storage
@@ -84,7 +84,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             };
           }
 
-          // 3. Bygg liste over filer som underkategori
           const fileItems: NavItem[] = (files || []).map((file) => ({
             title: file.name,
             url: `/${folder.name}/${file.name}`,
@@ -92,8 +91,8 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
 
           return {
             title: folder.name,
-            url: `/${folder.name}`, // lenke til selve kurs-siden om du ønsker
-            items: fileItems, // filer som underkategori
+            url: `/${folder.name}`,
+            items: fileItems,
           };
         })
       );
@@ -104,7 +103,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
     fetchCoursesWithFiles();
   }, []);
 
-  // Legg sammen statisk navigasjon med "Courses"
   const navMain: NavItem[] = [
     ...staticNav,
     {
@@ -120,13 +118,12 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <a href="#">
+              <a href="/">
                 <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                  <GalleryVerticalEnd className="size-4" />
+                  {<Home className="size-4" />}
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-medium">Documentation</span>
-                  <span className="">v1.0.0</span>
+                  <span className="font-medium">MAIN PAGE</span>
                 </div>
               </a>
             </SidebarMenuButton>
@@ -139,7 +136,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarGroup>
           <SidebarMenu>
             {navMain.map((item) => {
-              // Hvis vi har "Courses", rendres et Collapsible med alle kurs
               if (item.title === 'Courses' && item.items) {
                 return (
                   <Collapsible key={item.title} defaultOpen>
@@ -161,7 +157,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                                   </SidebarMenuSubButton>
                                 </CollapsibleTrigger>
 
-                                {/* Hvis kurset har filer, rendres ny undermeny */}
                                 {course.items && course.items.length > 0 && (
                                   <CollapsibleContent>
                                     <SidebarMenuSub>
@@ -184,7 +179,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                   </Collapsible>
                 );
               } else {
-                // Statisk menyhåndtering
                 return (
                   <Collapsible key={item.title}>
                     <SidebarMenuItem>
