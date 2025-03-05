@@ -4,6 +4,8 @@ import { Session } from '@supabase/supabase-js';
 import Header from './components/Header';
 import supabase from './utils/supabase';
 import './profile.css';
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);

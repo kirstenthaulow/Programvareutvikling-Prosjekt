@@ -5,6 +5,8 @@ import { getFavorited, getFiles } from './utils/supabase';
 import Heart from './components/Heart';
 import './components/uploadFileButton.css';
 import { FileObjectWithFavorite } from './types/global';
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
 
 function Notes() {
   const { course } = useParams<{ course: string }>();
@@ -44,7 +46,7 @@ function Notes() {
     <>
       <Header />
       <div>
-        <h1>{course}</h1>
+        <h1 className="text-4xl mb-6">{course}</h1>
         <button
           className="uploadFileButton"
           onClick={() => navigate(`/fileUpload/${course}`)}
