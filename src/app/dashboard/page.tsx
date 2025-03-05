@@ -15,7 +15,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import supabase from '@/supabase';
+import supabase from '../../utils/supabase';
 
 export default function Page() {
   const [courses, setCourses] = useState<string[]>([]);
