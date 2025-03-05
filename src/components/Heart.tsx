@@ -9,7 +9,12 @@ interface HeartProps {
   onToggle: (isFavorited: boolean) => void;
 }
 
-const Heart: React.FC<HeartProps> = ({ isFavorited, course, file, onToggle }) => {
+const Heart: React.FC<HeartProps> = ({
+  isFavorited,
+  course,
+  file,
+  onToggle,
+}) => {
   const handleClick = async (
     e: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => {

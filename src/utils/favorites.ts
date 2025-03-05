@@ -1,4 +1,4 @@
-import supabase from '../supabase';
+import supabase from './supabase';
 
 const toggleFavorite = async (
   isFavorited: boolean,
@@ -29,6 +29,7 @@ const toggleFavorite = async (
         const { error } = await supabase.from('Favorites').insert({
           user_id: userId,
           product_id: fileId,
+          course_id: course,
         });
 
         if (error) {

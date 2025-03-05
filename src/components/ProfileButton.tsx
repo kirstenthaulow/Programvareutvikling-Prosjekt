@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import supabase from '../supabase'; // Tilpass stien etter din prosjektstruktur
+import supabase from '../utils/supabase'; // Tilpass stien etter din prosjektstruktur
 import { Session } from '@supabase/supabase-js';
 import './ProfileButton.css'; // Sørg for å ha en CSS-fil
 

@@ -3,7 +3,7 @@ import { Session } from '@supabase/supabase-js';
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { useNavigate } from 'react-router-dom';
-import supabase from './supabase';
+import supabase from './utils/supabase';
 import './login.css';
 
 function Login() {
