@@ -35,9 +35,9 @@ function CoursesPage() {
   return (
     <>
       <Header />
-      <h1 className="text-4xl mb-6">Available Courses</h1>
+      <h1 className="text-6xl mb-6 text-center mt-8 mb">Available Courses</h1>
       <div>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap gap-4 p-3.5">
           {courses.map((course, index) => (
             <SubjectCard
               key={index}

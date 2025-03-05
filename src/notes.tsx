@@ -3,10 +3,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import { getFavorited, getFiles } from './utils/supabase';
 import Heart from './components/Heart';
-import './components/uploadFileButton.css';
+//import './components/uploadFileButton.css';
 import { FileObjectWithFavorite } from './types/global';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import NotesCard from "@/components/NotesCard";
 
 function Notes() {
   const { course } = useParams<{ course: string }>();
@@ -44,22 +45,21 @@ function Notes() {
 
   return (
     <>
-      <Header />
       <div>
-        <h1 className="text-4xl mb-6">{course}</h1>
+        <h1 className="text-4xl mb-6 ml-3.5 mt-6 text-center">{course}</h1>
         <button
-          className="uploadFileButton"
+          className="ml-4 px-5 py-2.5 bg-green-600 text-white border-none rounded-lg text-lg font-sans cursor-pointer transition-colors duration-300 ease-in-out hover:bg-green-700"
           onClick={() => navigate(`/fileUpload/${course}`)}
           style={{ marginBottom: '20px' }}
         >
           Upload File
         </button>
-        <div className="notesList">
+        <div className="notesList ml-3.5">
           {files.map((file, index) => (
-            <div
-              key={index}
-              className="subject"
-              onClick={() => navigate(`/${course}/${file.name}`)}
+            <NotesCard
+                key={index}
+                notesName={file.name} 
+                onClick={() => navigate(`/${course}/${file.name}`)} 
             >
               <Heart
                 isFavorited={file.isFavorited}
@@ -74,7 +74,7 @@ function Notes() {
                 }}
               />
               {file.name}
-            </div>
+            </NotesCard>
           ))}
         </div>
       </div>
