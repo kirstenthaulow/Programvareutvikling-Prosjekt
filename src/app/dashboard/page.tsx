@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar } from '@/components/app-sidebar';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,13 +8,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
+} from '@/components/ui/breadcrumb';
+import { Separator } from '@/components/ui/separator';
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
+} from '@/components/ui/sidebar';
 import supabase from '../../utils/supabase';
 
 export default function Page() {
@@ -38,11 +38,13 @@ export default function Page() {
   }
 
   async function fetchNotes(course: string) {
-    const { data, error } = await supabase.storage.from(`Notater/${course}`).list('', {
-      limit: 100,
-      offset: 0,
-      sortBy: { column: 'name', order: 'asc' },
-    });
+    const { data, error } = await supabase.storage
+      .from(`Notater/${course}`)
+      .list('', {
+        limit: 100,
+        offset: 0,
+        sortBy: { column: 'name', order: 'asc' },
+      });
     if (error) {
       console.error('error fetching notes', error);
       return [];
@@ -83,7 +85,9 @@ export default function Page() {
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>{selectedCourse ? selectedCourse : "Courses"}</BreadcrumbPage>
+                <BreadcrumbPage>
+                  {selectedCourse ? selectedCourse : 'Courses'}
+                </BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

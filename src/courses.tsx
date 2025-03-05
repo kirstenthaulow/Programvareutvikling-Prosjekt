@@ -2,10 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import supabase from './utils/supabase';
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import SubjectCard from "@/components/SubjectCard";
-
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
+import SubjectCard from '@/components/SubjectCard';
 
 function CoursesPage() {
   const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
@@ -40,14 +39,11 @@ function CoursesPage() {
       <div>
         <div className="flex flex-wrap gap-4 p-3.5">
           {courses.map((course, index) => (
-           
             <SubjectCard
-                key={index}
-                subjectName={course} 
-                onClick={() => navigate(`/${course}`)} 
+              key={index}
+              subjectName={course}
+              onClick={() => navigate(`/${course}`)}
             />
-         
-            
           ))}
         </div>
       </div>
