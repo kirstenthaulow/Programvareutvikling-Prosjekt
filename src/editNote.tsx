@@ -4,6 +4,8 @@ import { deleteFile } from './utils/supabase';
 import supabase from './utils/supabase';
 import Header from './components/Header';
 import './editNote.css';
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{

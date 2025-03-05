@@ -6,9 +6,14 @@ import FileUpload from './fileUpload';
 import Profile from './profile';
 import EditNote from './editNote';
 import Favorites from './favorites';
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import Page from './app/dashboard/page';
 
 function App() {
   return (
+    <SidebarProvider>
+    <AppSidebar />
     <div>
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
@@ -19,8 +24,10 @@ function App() {
         <Route path="/:course" element={<SingleCourse />} />
         <Route path="/:course/:file" element={<EditNote />} />
         <Route path="/fileUpload/:course" element={<FileUpload />} />
+        <Route path="/dashboard" element={<Page />} /> 
       </Routes>
     </div>
+    </SidebarProvider>
   );
 }
 
