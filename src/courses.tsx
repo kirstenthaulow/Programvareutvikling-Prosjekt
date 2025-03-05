@@ -5,6 +5,8 @@ import supabase from './utils/supabase';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import SubjectCard from '@/components/SubjectCard';
+import { SidebarContext } from '@/components/ui/sidebar';
+import React from 'react';
 
 function CoursesPage() {
   const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
@@ -35,7 +37,14 @@ function CoursesPage() {
   return (
     <>
       <Header />
-      <h1 className="text-6xl mb-6 text-center mt-8 mb">Available Courses</h1>
+      <h1
+        className="text-6xl mb-6 text-center mt-8 mb"
+        style={{
+          marginRight: React.useContext(SidebarContext)?.open ? '8rem' : '0',
+        }}
+      >
+        AVAILABLE COURSES
+      </h1>
       <div>
         <div className="flex flex-wrap gap-4 p-3.5">
           {courses.map((course, index) => (
