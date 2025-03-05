@@ -13,4 +13,21 @@ async function getComments(product_id: string) {
   return data;
 }
 
-export { getComments as getFileComments };
+async function addComment(product_id: string, comment: string) {
+  const user = await supabase.auth.getUser();
+  const userId = user.data.user?.id;
+  if (!userId) {
+    console.error('No user ID');
+    return;
+  }
+
+  const { error } = await supabase
+    .from('Comments')
+    .insert([{ author_id: userId, product_id: product_id, comment: comment }]);
+
+  if (error) {
+    throw new Error(`Error adding comment: ${error.message}`);
+  }
+}
+
+export { getComments, addComment };

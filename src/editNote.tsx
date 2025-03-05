@@ -1,8 +1,9 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useState, ChangeEvent, FormEvent } from 'react';
-import { deleteFile } from './utils/supabase';
+import { useState, ChangeEvent, FormEvent, useEffect } from 'react';
+import { deleteFile, getFileByPath } from './utils/supabase';
 import supabase from './utils/supabase';
 import Header from './components/Header';
+import { addComment, getComments } from './utils/comments';
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{
@@ -10,21 +11,20 @@ function EditNote() {
     file: string;
   }>();
   const navigate = useNavigate();
-  const [file, setFile] = useState<File | null>(null);
-
-  // Lokal state for kommentarer
+  const [fileID, setFileID] = useState<string | null>(null);
+  const [newFile, setNewFile] = useState<File | null>(null);
   const [commentInput, setCommentInput] = useState('');
-  const [comments, setComments] = useState<string[]>([]); // Holder alle skrevne kommentarer
+  const [comments, setComments] = useState<string[]>([]);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
-      setFile(event.target.files[0]);
+      setNewFile(event.target.files[0]);
     }
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!file || !courseName || !fileName) {
+    if (!newFile || !courseName || !fileName) {
       console.log('No file selected');
       return;
     }
@@ -32,7 +32,7 @@ function EditNote() {
     try {
       const { data, error } = await supabase.storage
         .from('Notater')
-        .upload(`${courseName}/${file.name}`, file);
+        .upload(`${courseName}/${newFile.name}`, newFile);
 
       if (error) {
         console.error('Upload failed:', error.message);
@@ -46,16 +46,40 @@ function EditNote() {
     }
   };
 
-  // Lokal "submit" for kommentar
-  const handleCommentSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleCommentSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = commentInput.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      console.error('Comment is empty');
+      return;
+    }
+    if (!fileID) {
+      console.error('No file ID');
+      return;
+    }
 
-    // Legg til kommentaren i local state
+    await addComment(fileID, trimmed);
     setComments((prev) => [...prev, trimmed]);
     setCommentInput('');
   };
+
+  useEffect(() => {
+    async function fetchComments() {
+      if (courseName && fileName) {
+        const file = await getFileByPath(courseName, fileName);
+        if (file) {
+          setFileID(file?.id);
+          const commentsData = await getComments(file?.id);
+          const commentsList = commentsData.map(
+            (commentObj) => commentObj.comment
+          );
+          setComments(commentsList);
+        }
+      }
+    }
+
+    fetchComments();
+  }, [courseName, fileName]);
 
   return (
     <>
@@ -70,7 +94,6 @@ function EditNote() {
           <strong>File:</strong> {fileName}
         </p>
 
-        {/* Knapper for å åpne eller slette filen */}
         <div className="flex flex-col md:flex-row items-start gap-3 mb-6">
           <button
             className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 w-150"
@@ -102,7 +125,6 @@ function EditNote() {
           </button>
         </div>
 
-        {/* Skjema for å erstatte filen */}
         <div className="mb-8">
           <p className="mb-2 font-medium">Replace file:</p>
           <form
@@ -110,7 +132,6 @@ function EditNote() {
             className="flex flex-col sm:flex-row items-start sm:items-center gap-3"
           >
             <div className="flex items-center gap-4">
-              {/* Skjult fil-input, label fungerer som knapp */}
               <label className="bg-blue-500 text-white px-3 py-2 rounded-md hover:bg-blue-600 cursor-pointer">
                 Velg fil
                 <input
@@ -119,10 +140,8 @@ function EditNote() {
                   className="hidden"
                 />
               </label>
-
-              {/* Viser valgt fil eller «Ingen fil valgt» */}
               <span className="text-gray-600 text-sm">
-                {file ? file.name : 'Ingen fil valgt'}
+                {newFile ? newFile.name : 'Ingen fil valgt'}
               </span>
             </div>
 
@@ -135,11 +154,9 @@ function EditNote() {
           </form>
         </div>
 
-        {/* --- Kommentarfelt (kun lokal state) --- */}
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-semibold mb-4 text-center">Comments</h2>
 
-          {/* Ny kommentar */}
           <form
             onSubmit={handleCommentSubmit}
             className="flex flex-col gap-2 mb-6"
@@ -159,7 +176,6 @@ function EditNote() {
             </button>
           </form>
 
-          {/* Vise alle kommentarer */}
           <div className="flex flex-col gap-4">
             {comments.length === 0 ? (
               <p className="text-gray-500 text-center">No comments yet.</p>
