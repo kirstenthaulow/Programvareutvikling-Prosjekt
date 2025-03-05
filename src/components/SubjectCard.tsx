@@ -1,6 +1,6 @@
-import * as React from "react"
- 
-import { Button } from "@/components/ui/button"
+import * as React from 'react';
+
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -8,28 +8,27 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from '@/components/ui/card';
 
 interface SubjectCardProps {
   subjectName: string;
   onClick: () => void;
 }
 
- 
-
 const SubjectCard: React.FC<SubjectCardProps> = ({ subjectName, onClick }) => {
   return (
-    <Card 
-    className="w-[350px] shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-shadow"
-    onClick={onClick}>
-    <CardHeader>
-      <CardTitle>{subjectName}</CardTitle>
-    </CardHeader>
-    <CardContent>
-      <CardDescription></CardDescription>
-    </CardContent>
-  </Card>
-  )
+    <Card
+      className="w-[350px] shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-shadow"
+      onClick={onClick}
+    >
+      <CardHeader>
+        <CardTitle>{subjectName}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <CardDescription></CardDescription>
+      </CardContent>
+    </Card>
+  );
 };
 
 export default SubjectCard;

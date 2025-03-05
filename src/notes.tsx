@@ -5,8 +5,8 @@ import { getFavorited, getFiles } from './utils/supabase';
 import Heart from './components/Heart';
 import './components/uploadFileButton.css';
 import { FileObjectWithFavorite } from './types/global';
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
 
 function Notes() {
   const { course } = useParams<{ course: string }>();
