@@ -58,8 +58,8 @@ async function deleteFile(course: string, file: string) {
     .remove([`${course}/${file}`]);
   if (error) {
     console.error('Error deleting file:', error);
-  } else {
-    console.log(data);
+  } else if (data.length === 0) {
+    console.error('No files deleted');
   }
 }
 

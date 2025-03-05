@@ -46,6 +46,26 @@ async function getFavorited() {
   return files;
 }
 
+// Get course with the most favorited files
+async function getMostFavoritedCourse() {
+  const favorited = await _getFavorited();
+  if (favorited.length === 0) {
+    return null;
+  }
+  const courseCounts = favorited.reduce((acc: Record<string, number>, file) => {
+    acc[file.course_id] = acc[file.course_id] ? acc[file.course_id] + 1 : 1;
+    return acc;
+  }, {});
+
+  const course = Object.entries(courseCounts).reduce(
+    (a, b) => (a[1] > b[1] ? a : b),
+    ['', 0]
+  )[0];
+
+  return course;
+}
+
+// Toggle the favorite status of a file
 const toggleFavorite = async (
   isFavorited: boolean,
   course: string,
@@ -88,4 +108,4 @@ const toggleFavorite = async (
   }
 };
 
-export { toggleFavorite, getFavorited };
+export { toggleFavorite, getFavorited, getMostFavoritedCourse };
