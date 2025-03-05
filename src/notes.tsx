@@ -83,7 +83,7 @@ function Notes() {
     <>
       <Header />
       <div>
-        <h1>{course}</h1>
+        <h1 className="text-4xl mb-6">{course}</h1>
         <button
           className="uploadFileButton"
           onClick={() => navigate(`/fileUpload/${course}`)}

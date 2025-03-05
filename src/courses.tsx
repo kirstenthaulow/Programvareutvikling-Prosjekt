@@ -4,6 +4,8 @@ import Header from './components/Header';
 import supabase from './supabase';
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import SubjectCard from "@/components/SubjectCard";
+
 
 function CoursesPage() {
   const [courses, setCourses] = useState<string[]>([]); // Oppdatert for å håndtere objekter
@@ -34,17 +36,18 @@ function CoursesPage() {
   return (
     <>
       <Header />
-      <h1 className="header">Available Courses</h1>
+      <h1 className="text-4xl mb-6">Available Courses</h1>
       <div>
-        <div className="notesList">
+        <div className="flex flex-wrap gap-4">
           {courses.map((course, index) => (
-            <div
-              key={index}
-              className="subject"
-              onClick={() => navigate(`/${course}`)}
-            >
-              {course}
-            </div>
+           
+            <SubjectCard
+                key={index}
+                subjectName={course} 
+                onClick={() => navigate(`/${course}`)} 
+            />
+         
+            
           ))}
         </div>
       </div>
