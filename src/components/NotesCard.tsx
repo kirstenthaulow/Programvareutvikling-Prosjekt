@@ -5,7 +5,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -16,18 +15,22 @@ interface NotesCardProps {
   children?: React.ReactNode;
 }
 
-const NotesCard: React.FC<NotesCardProps> = ({ notesName, onClick }) => {
+const NotesCard: React.FC<NotesCardProps> = ({
+  notesName,
+  onClick,
+  children,
+}) => {
   return (
     <Card
-      className="w-[350px] shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-shadow h-[250px]"
+      className="w-[350px] shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-shadow h-[250px] relative"
       onClick={onClick}
     >
       <CardHeader>
         <CardTitle className="text-2xl">{notesName}</CardTitle>
+        <div className="absolute top-2 right-2">{children}</div>
       </CardHeader>
       <CardContent>
         <CardDescription className="text-1xl">
-          {' '}
           Her skal fagnavnet komme
         </CardDescription>
       </CardContent>

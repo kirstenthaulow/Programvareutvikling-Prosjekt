@@ -60,9 +60,7 @@ function Notes() {
               onClick={() => navigate(`/${course}/${file.name}`)}
             >
               <Heart
-                isFavorited={file.isFavorited}
-                course={course || ''}
-                file={file.name}
+                file={file}
                 onToggle={(isFavorited) => {
                   setFiles((prevFiles) =>
                     prevFiles.map((f) =>
@@ -71,7 +69,6 @@ function Notes() {
                   );
                 }}
               />
-              {file.name}
             </NotesCard>
           ))}
         </div>
