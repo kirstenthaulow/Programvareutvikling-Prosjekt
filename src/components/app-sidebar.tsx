@@ -2,8 +2,8 @@ import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Plus, Home } from 'lucide-react';
 import supabase from '@/utils/supabase';
+import Searchbar from './Searchbar'; // ✅ Import Searchbar (your component)
 
-import { SearchForm } from '@/components/search-form';
 import {
   Collapsible,
   CollapsibleContent,
@@ -48,6 +48,7 @@ const staticNav: NavItem[] = [
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const [courseItems, setCourseItems] = useState<NavItem[]>([]);
+  const [searchQuery, setSearchQuery] = useState<string>(''); // ✅ Search state
 
   useEffect(() => {
     async function fetchCoursesWithFiles() {
@@ -103,12 +104,30 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
     fetchCoursesWithFiles();
   }, []);
 
+  // ✅ Filter logic
+  const filteredCourses = courseItems
+    .map((course) => {
+      const filteredFiles = course.items?.filter((file) =>
+        file.title.toLowerCase().includes(searchQuery.toLowerCase())
+      ) || [];
+
+      if (
+        course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        filteredFiles.length > 0
+      ) {
+        return { ...course, items: filteredFiles };
+      }
+
+      return null;
+    })
+    .filter(Boolean) as NavItem[];
+
   const navMain: NavItem[] = [
     ...staticNav,
     {
       title: 'Courses',
       url: '#',
-      items: courseItems,
+      items: filteredCourses, // ✅ Use filtered courses
     },
   ];
 
@@ -129,7 +148,8 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SearchForm />
+        {/* ✅ Use your Searchbar here */}
+        <Searchbar value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
       </SidebarHeader>
 
       <SidebarContent>
