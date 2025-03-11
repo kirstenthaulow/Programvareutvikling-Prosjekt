@@ -1,5 +1,5 @@
-import { Favorite, FileObjectWithFavorite } from '@/types/global';
-import supabase, { getFileByID } from './supabase';
+import { Favorite, FileObjectWithFavorite, Note} from '@/types/global';
+import supabase, { getFileByID, getFiles } from './supabase';
 
 // Get rows in the favorites table for the current user
 async function _getFavorited() {
@@ -99,4 +99,13 @@ const toggleFavorite = async (file: FileObjectWithFavorite) => {
   }
 };
 
-export { toggleFavorite, getFavorited, getMostFavoritedCourse };
+async function getRecommendations(course: string) {
+    const files = await getFiles(course);
+    const favoritedFiles = await getFavorited();
+    const favoritedFilesId = favoritedFiles.map((favorite: Note) => (favorite.product_id));
+    const filteredFiles = files.filter((f) => !favoritedFilesId.includes(f.id));
+
+    return filteredFiles;
+
+}
+export { toggleFavorite, getFavorited, getMostFavoritedCourse, getRecommendations};
