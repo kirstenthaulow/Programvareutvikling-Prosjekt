@@ -9,7 +9,8 @@ function FileUpload() {
   const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState<string>('No file chosen');
   const navigate = useNavigate();
-  const { open } = React.useContext(SidebarContext);
+  const sidebarContext = React.useContext(SidebarContext);
+  const open = sidebarContext ? sidebarContext.open : false;
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
