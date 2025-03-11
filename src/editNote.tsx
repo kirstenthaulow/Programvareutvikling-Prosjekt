@@ -3,7 +3,8 @@ import { useState, ChangeEvent, FormEvent, useEffect } from 'react';
 import { deleteFile, getFileByPath } from './utils/supabase';
 import supabase from './utils/supabase';
 import Header from './components/Header';
-import { addComment, getComments } from './utils/comments';
+import { addComment, getComments, deleteComment } from './utils/comments';
+import { Comment } from './types/global';
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{
@@ -14,7 +15,7 @@ function EditNote() {
   const [fileID, setFileID] = useState<string | null>(null);
   const [newFile, setNewFile] = useState<File | null>(null);
   const [commentInput, setCommentInput] = useState('');
-  const [comments, setComments] = useState<string[]>([]);
+  const [comments, setComments] = useState<Comment[]>([]);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
@@ -46,6 +47,26 @@ function EditNote() {
     }
   };
 
+  async function fetchComments() {
+    if (courseName && fileName) {
+      const file = await getFileByPath(courseName, fileName);
+      if (file) {
+        setFileID(file?.id);
+        const commentsData = await getComments(file?.id);
+        setComments(
+          commentsData.map((comment: Comment) => ({
+            ...comment,
+          }))
+        );
+      }
+    }
+  }
+
+  async function removeComment(comment: Comment) {
+    await deleteComment(comment.id);
+    await fetchComments();
+  }
+
   const handleCommentSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = commentInput.trim();
@@ -59,25 +80,11 @@ function EditNote() {
     }
 
     await addComment(fileID, trimmed);
-    setComments((prev) => [...prev, trimmed]);
+    await fetchComments();
     setCommentInput('');
   };
 
   useEffect(() => {
-    async function fetchComments() {
-      if (courseName && fileName) {
-        const file = await getFileByPath(courseName, fileName);
-        if (file) {
-          setFileID(file?.id);
-          const commentsData = await getComments(file?.id);
-          const commentsList = commentsData.map(
-            (commentObj) => commentObj.comment
-          );
-          setComments(commentsList);
-        }
-      }
-    }
-
     fetchComments();
   }, [courseName, fileName]);
 
@@ -182,7 +189,16 @@ function EditNote() {
             ) : (
               comments.map((comment, index) => (
                 <div key={index} className="border p-3 rounded-md shadow-sm">
-                  <p className="text-gray-800">{comment}</p>
+                  <p className="text-gray-800">{comment.comment}</p>
+                  <p className="text-gray-500 text-sm">
+                    {new Date(comment.created_at).toLocaleString()}
+                  </p>
+                  <button
+                    onClick={removeComment.bind(null, comment)}
+                    className="text-red-500 hover:text-red-700"
+                  >
+                    Delete
+                  </button>
                 </div>
               ))
             )}

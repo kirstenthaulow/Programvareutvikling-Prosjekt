@@ -10,3 +10,10 @@ interface Favorite extends FileObject {
   product_id: string;
   course_id: string;
 }
+
+interface Comment extends FileObject {
+  author_id: string;
+  comment: string;
+  created_at: string;
+  id: string;
+}
