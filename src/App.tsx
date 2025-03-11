@@ -17,14 +17,18 @@ function App() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen"> {/* Main layout: sidebar + content */}
+      <div className="flex min-h-screen">
+        {' '}
+        {/* Main layout: sidebar + content */}
         <AppSidebar />
-
         {/* Main content area */}
-        <div className="flex flex-col flex-1 min-h-screen"> {/* <== Important: flex-1 + min-h-screen */}
+        <div className="flex flex-col flex-1 min-h-screen">
+          {' '}
+          {/* <== Important: flex-1 + min-h-screen */}
           <Header /> {/* Optional, remove if not needed */}
-
-          <div className="flex-1 p-4"> {/* Makes sure pages take full height */}
+          <div className="flex-1 p-4">
+            {' '}
+            {/* Makes sure pages take full height */}
             <Routes>
               <Route path="/" element={<Navigate to="/login" />} />
               <Route path="/login" element={<Login />} />
