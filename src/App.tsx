@@ -9,11 +9,12 @@ import Favorites from './favorites';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import Page from './app/dashboard/page';
+import Index from './index';
 import Header from './components/Header';
 
 function App() {
-  const location = useLocation();
-  const showSidebar = location.pathname !== '/login';
+  // const location = useLocation();
+  // const showSidebar = location.pathname !== '/login';
 
   return (
     <SidebarProvider>
@@ -33,8 +34,9 @@ function App() {
               <Route path="/" element={<Navigate to="/login" />} />
               <Route path="/login" element={<Login />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/index" element={<Index />} />
               <Route path="/favorites" element={<Favorites />} />
-              <Route path="/courcesPage" element={<CoursesPage />} />
+              <Route path="/coursesPage" element={<CoursesPage />} />
               <Route path="/:course" element={<SingleCourse />} />
               <Route path="/:course/:file" element={<EditNote />} />
               <Route path="/fileUpload/:course" element={<FileUpload />} />

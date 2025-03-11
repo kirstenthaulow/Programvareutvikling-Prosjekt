@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { Star } from 'lucide-react';
 
 import {
   Card,
@@ -8,19 +7,23 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import Heart from './Heart';
+import { FileObjectWithFavorite } from '@/types/global';
 
 interface NotesCardProps {
   notesName: string;
+  file: FileObjectWithFavorite;
   onClick: () => void;
+  onToggle: (isFavorited: boolean) => void;
   onStarClick: () => void;
   averageRating?: number;
 }
 
 const NotesCard: React.FC<NotesCardProps> = ({
   notesName,
+  file,
   onClick,
-  onStarClick,
-  averageRating = 0,
+  onToggle,
 }) => {
   return (
     <Card
@@ -29,35 +32,15 @@ const NotesCard: React.FC<NotesCardProps> = ({
     >
       <CardHeader>
         <CardTitle className="text-2xl">{notesName}</CardTitle>
+        <div className="absolute top-2 right-2">
+          <Heart file={file} onToggle={onToggle} />
+        </div>
       </CardHeader>
       <CardContent>
         <CardDescription className="text-1xl">
           Her skal fagnavnet komme
         </CardDescription>
       </CardContent>
-
-      {/* ⭐ Star in bottom right with hover effect */}
-      <div className="absolute bottom-3 right-3">
-        <div
-          onClick={(e) => {
-            e.stopPropagation(); // Prevent card click
-            onStarClick();
-          }}
-          className="relative w-16 h-16 cursor-pointer group" // Add group for hover
-        >
-          {/* Star icon */}
-          <Star
-            fill="#fddb5b" // Normal color
-            stroke="black" // Black outline
-            strokeWidth={1.0}
-            className="w-full h-full group-hover:fill-[#fbbf24] transition-colors duration-200" // Darker on hover
-          />
-          {/* Rating inside star */}
-          <span className="absolute inset-0 flex items-center justify-center text-black font-bold text-sm pointer-events-none">
-            {averageRating.toFixed(1)}
-          </span>
-        </div>
-      </div>
     </Card>
   );
 };

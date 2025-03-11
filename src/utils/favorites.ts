@@ -1,5 +1,5 @@
-import { Favorite } from '@/types/global';
-import supabase, { getFileByID } from './supabase';
+import { Favorite, FileObjectWithFavorite, Note } from '@/types/global';
+import supabase, { getFileByID, getFiles } from './supabase';
 
 // Get rows in the favorites table for the current user
 async function _getFavorited() {
@@ -66,27 +66,18 @@ async function getMostFavoritedCourse() {
 }
 
 // Toggle the favorite status of a file
-const toggleFavorite = async (
-  isFavorited: boolean,
-  course: string,
-  file: string
-) => {
+const toggleFavorite = async (file: FileObjectWithFavorite) => {
   try {
     const user = await supabase.auth.getUser();
     const userId = user.data.user?.id;
 
-    const fileInfo = await supabase.storage
-      .from('Notater')
-      .info(`${course}/${file}`);
-    const fileId = fileInfo.data?.id;
-
-    if (userId && fileId) {
-      if (isFavorited) {
+    if (userId && file.id) {
+      if (file.isFavorited) {
         const { error } = await supabase
           .from('Favorites')
           .delete()
           .eq('user_id', userId)
-          .eq('product_id', fileId);
+          .eq('product_id', file.id);
 
         if (error) {
           console.error('Error deleting favorite:', error);
@@ -94,8 +85,8 @@ const toggleFavorite = async (
       } else {
         const { error } = await supabase.from('Favorites').insert({
           user_id: userId,
-          product_id: fileId,
-          course_id: course,
+          product_id: file.id,
+          course_id: file.course_id,
         });
 
         if (error) {
@@ -108,4 +99,17 @@ const toggleFavorite = async (
   }
 };
 
-export { toggleFavorite, getFavorited, getMostFavoritedCourse };
+async function getRecommendations(course: string) {
+  const files = await getFiles(course);
+  const favoritedFiles = await getFavorited();
+  const favoritedFilesId = favoritedFiles.map((favorite: Note) => favorite.id);
+  const filteredFiles = files.filter((f) => !favoritedFilesId.includes(f.id));
+
+  return filteredFiles;
+}
+export {
+  toggleFavorite,
+  getFavorited,
+  getMostFavoritedCourse,
+  getRecommendations,
+};

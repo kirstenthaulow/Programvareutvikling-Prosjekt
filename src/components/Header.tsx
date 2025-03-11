@@ -1,14 +1,12 @@
 import './Header.css';
-import { useNavigate } from 'react-router-dom';
-import { Home, Heart } from 'lucide-react';
-import ProfileButton from './ProfileButton';
+// import { useNavigate } from 'react-router-dom';
 
 function Header() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   return (
     <nav>
-      {/* <button id="homeButton" onClick={() => navigate('/courcesPage')}>
+      {/* <button id="homeButton" onClick={() => navigate('/coursesPage')}>
         <Home size={30} />{' '}
       </button>
       <button className="favButton" onClick={() => navigate('/favorites')}>
