@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Login from './login';
 import CoursesPage from './courses';
 import SingleCourse from './notes';
@@ -11,9 +11,12 @@ import { AppSidebar } from '@/components/app-sidebar';
 import Page from './app/dashboard/page';
 
 function App() {
+  const location = useLocation();
+  const showSidebar = location.pathname !== '/login';
+
   return (
     <SidebarProvider>
-      <AppSidebar />
+      {showSidebar && <AppSidebar />}
       <div>
         <Routes>
           <Route path="/" element={<Navigate to="/login" />} />
