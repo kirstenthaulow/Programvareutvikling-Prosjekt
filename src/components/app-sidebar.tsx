@@ -148,7 +148,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                   <CollapsibleTrigger asChild>
                     <SidebarMenuButton>
                       {item.title}{' '}
-                      <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
+    
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                   {item.items && (
