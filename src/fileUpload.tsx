@@ -3,8 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import './login.css';
 import supabase from './utils/supabase';
 import './fileUpload.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
 
 function FileUpload() {
   const { course } = useParams<{ course: string }>();

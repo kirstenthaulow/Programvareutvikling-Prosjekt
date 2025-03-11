@@ -2,8 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import supabase from './utils/supabase';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
 import SubjectCard from '@/components/SubjectCard';
 import { SidebarContext } from '@/components/ui/sidebar';
 import React from 'react';

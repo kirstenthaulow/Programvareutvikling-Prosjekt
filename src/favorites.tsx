@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Favorite } from './types/global';
 import { getFavorited } from './utils/favorites';
-import Heart from './components/Heart';
 import Header from './components/Header';
+import NotesCard from './components/NotesCard';
 
 const Favorites = () => {
   const [files, setFiles] = useState<Favorite[]>([]);
@@ -24,26 +24,20 @@ const Favorites = () => {
       <div className="profile-container">
         <h1>Favorites</h1>
         <div className="notesList">
-          {files.map((file, index) => (
-            <div
+          {files.map((item, index) => (
+            <NotesCard
               key={index}
-              className="subject"
-              onClick={() => navigate(`/${file.course_id}/${file.name}`)}
-            >
-              <Heart
-                isFavorited={true}
-                course={file.course_id}
-                file={file.name}
-                onToggle={(isFavorited) => {
-                  if (!isFavorited) {
-                    setFiles((prevFiles) =>
-                      prevFiles.filter((f) => f.name !== file.name)
-                    );
-                  }
-                }}
-              />
-              {file.name}
-            </div>
+              notesName={item.name}
+              file={{ ...item, isFavorited: false }}
+              onClick={() => navigate(`/${item.course_id}/${item.name}`)}
+              onToggle={(isFavorited) => {
+                setFiles((prevNotes) =>
+                  prevNotes.map((f) =>
+                    f.name === item.name ? { ...f, isFavorited } : f
+                  )
+                );
+              }}
+            />
           ))}
         </div>
       </div>
