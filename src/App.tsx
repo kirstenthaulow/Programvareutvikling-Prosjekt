@@ -9,6 +9,7 @@ import Favorites from './favorites';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import Page from './app/dashboard/page';
+import Header from './components/Header';
 
 function App() {
   const location = useLocation();
