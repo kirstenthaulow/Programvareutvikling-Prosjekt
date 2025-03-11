@@ -10,27 +10,40 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import Page from './app/dashboard/page';
 import Index from './index';
+import Header from './components/Header';
 
 function App() {
-  const location = useLocation();
-  const showSidebar = location.pathname !== '/login';
+  // const location = useLocation();
+  // const showSidebar = location.pathname !== '/login';
 
   return (
     <SidebarProvider>
-      {showSidebar && <AppSidebar />}
-      <div>
-        <Routes>
-          <Route path="/" element={<Navigate to="/login" />} />
-          <Route path="/index" element={<Index />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/favorites" element={<Favorites />} />
-          <Route path="/coursesPage" element={<CoursesPage />} />
-          <Route path="/:course" element={<SingleCourse />} />
-          <Route path="/:course/:file" element={<EditNote />} />
-          <Route path="/fileUpload/:course" element={<FileUpload />} />
-          <Route path="/dashboard" element={<Page />} />
-        </Routes>
+      <div className="flex min-h-screen">
+        {' '}
+        {/* Main layout: sidebar + content */}
+        <AppSidebar />
+        {/* Main content area */}
+        <div className="flex flex-col flex-1 min-h-screen">
+          {' '}
+          {/* <== Important: flex-1 + min-h-screen */}
+          <Header /> {/* Optional, remove if not needed */}
+          <div className="flex-1 p-4">
+            {' '}
+            {/* Makes sure pages take full height */}
+            <Routes>
+              <Route path="/" element={<Navigate to="/login" />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/index" element={<Index />} />
+              <Route path="/favorites" element={<Favorites />} />
+              <Route path="/courcesPage" element={<CoursesPage />} />
+              <Route path="/:course" element={<SingleCourse />} />
+              <Route path="/:course/:file" element={<EditNote />} />
+              <Route path="/fileUpload/:course" element={<FileUpload />} />
+              <Route path="/dashboard" element={<Page />} />
+            </Routes>
+          </div>
+        </div>
       </div>
     </SidebarProvider>
   );

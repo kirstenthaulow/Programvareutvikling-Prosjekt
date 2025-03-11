@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import {
   Card,
   CardContent,
@@ -14,6 +15,8 @@ interface NotesCardProps {
   file: FileObjectWithFavorite;
   onClick: () => void;
   onToggle: (isFavorited: boolean) => void;
+  onStarClick: () => void;
+  averageRating?: number;
 }
 
 const NotesCard: React.FC<NotesCardProps> = ({
