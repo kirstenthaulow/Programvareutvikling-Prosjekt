@@ -36,7 +36,7 @@ function App() {
               <Route path="/profile" element={<Profile />} />
               <Route path="/index" element={<Index />} />
               <Route path="/favorites" element={<Favorites />} />
-              <Route path="/courcesPage" element={<CoursesPage />} />
+              <Route path="/coursesPage" element={<CoursesPage />} />
               <Route path="/:course" element={<SingleCourse />} />
               <Route path="/:course/:file" element={<EditNote />} />
               <Route path="/fileUpload/:course" element={<FileUpload />} />
