@@ -1,10 +1,6 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import './login.css';
 import supabase from './utils/supabase';
-import './fileUpload.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
 
 function FileUpload() {
   const { course } = useParams<{ course: string }>();
@@ -14,8 +10,8 @@ function FileUpload() {
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
-      setFile(event.target.files[0]); // Store the selected file
-      setFileName(event.target.files[0].name); // Store the file name
+      setFile(event.target.files[0]);
+      setFileName(event.target.files[0].name);
     }
   };
 
@@ -42,26 +38,28 @@ function FileUpload() {
     }
   };
 
-  // <input type="text" placeholder="Title" className="title" />
-  // <textarea placeholder="Description of your note" className="description" />
-
   return (
-    <div className="uploadContainer">
-      <div className="uploadBox">
-        <h1 className="uploadHeader">Upload your note here!</h1>
-        <form onSubmit={handleSubmit} className="uploadForm">
-          <div className="fileInputContainer">
-            <label className="fileInputLabel">
+    <div className="flex flex-1 justify-center items-center p-4">
+      <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
+        <h1 className="text-2xl font-bold mb-4">Upload your note here!</h1>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="flex items-center space-x-4">
+            <label className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">
               Choose File
               <input
                 type="file"
                 onChange={handleFileChange}
-                className="fileInput"
+                className="hidden"
               />
             </label>
-            <span className="fileName">{fileName}</span>
+            <span className="text-gray-700">{fileName}</span>
           </div>
-          <input type="submit" value="Upload File" className="submitButton" />
+          <button
+            type="submit"
+            className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+          >
+            Upload File
+          </button>
         </form>
       </div>
     </div>
