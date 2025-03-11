@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Note } from './types/global';
 import { getMostFavoritedCourse, getRecommendations } from './utils/favorites';
@@ -9,22 +9,22 @@ function Index() {
   const [notes, setNotes] = useState<Note[]>([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchRecommendedItems = async () => {
-      const mostFavoritedCourse = await getMostFavoritedCourse();
-      console.log(mostFavoritedCourse);
-      if (mostFavoritedCourse != null) {
-        const recommendedItems = await getRecommendations(mostFavoritedCourse);
-        setNotes(
-          recommendedItems.map((item: Note) => ({
-            ...item,
-          }))
-        );
-      }
-    };
+  const fetchRecommendedItems = useCallback(async () => {
+    const mostFavoritedCourse = await getMostFavoritedCourse();
+    console.log(mostFavoritedCourse);
+    if (mostFavoritedCourse != null) {
+      const recommendedItems = await getRecommendations(mostFavoritedCourse);
+      setNotes(
+        recommendedItems.map((item: Note) => ({
+          ...item,
+        }))
+      );
+    }
+  }, []);
 
+  useEffect(() => {
     fetchRecommendedItems();
-  }, [notes]);
+  }, [fetchRecommendedItems]);
 
   return (
     <>
@@ -44,6 +44,7 @@ function Index() {
                     f.name === item.name ? { ...f, isFavorited } : f
                   )
                 );
+                fetchRecommendedItems();
               }}
             />
           ))}
