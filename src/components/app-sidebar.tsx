@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Plus, Home } from 'lucide-react';
 import supabase from '@/utils/supabase';
-import Searchbar from './Searchbar'; // ✅ Import Searchbar (your component)
+import Searchbar from './Searchbar';
 
 import {
   Collapsible,
@@ -48,7 +48,7 @@ const staticNav: NavItem[] = [
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const [courseItems, setCourseItems] = useState<NavItem[]>([]);
-  const [searchQuery, setSearchQuery] = useState<string>(''); // ✅ Search state
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
     async function fetchCoursesWithFiles() {
@@ -66,24 +66,13 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
 
       const coursesWithFiles = await Promise.all(
         (folders || []).map(async (folder) => {
-          const { data: files, error: fileError } = await supabase.storage
+          const { data: files } = await supabase.storage
             .from('Notater')
             .list(folder.name, {
               limit: 100,
               offset: 0,
               sortBy: { column: 'name', order: 'asc' },
             });
-          if (fileError) {
-            console.error(
-              `Error fetching files for ${folder.name}:`,
-              fileError
-            );
-            return {
-              title: folder.name,
-              url: `/${folder.name}`,
-              items: [],
-            };
-          }
 
           const fileItems: NavItem[] = (files || []).map((file) => ({
             title: file.name,
@@ -104,7 +93,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
     fetchCoursesWithFiles();
   }, []);
 
-  // ✅ Filter logic
   const filteredCourses = courseItems
     .map((course) => {
       const filteredFiles = course.items?.filter((file) =>
@@ -127,7 +115,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
     {
       title: 'Courses',
       url: '#',
-      items: filteredCourses, // ✅ Use filtered courses
+      items: filteredCourses,
     },
   ];
 
@@ -139,7 +127,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton size="lg" asChild>
               <a href="/">
                 <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                  {<Home className="size-4" />}
+                  <Home className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
                   <span className="font-medium">MAIN PAGE</span>
@@ -148,84 +136,61 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        {/* ✅ Use your Searchbar here */}
         <Searchbar value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
-            {navMain.map((item) => {
-              if (item.title === 'Courses' && item.items) {
-                return (
-                  <Collapsible key={item.title} defaultOpen>
-                    <SidebarMenuItem>
-                      <CollapsibleTrigger asChild>
-                        <SidebarMenuButton>
-                          {item.title}{' '}
-                          <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
-                        </SidebarMenuButton>
-                      </CollapsibleTrigger>
-                      <CollapsibleContent>
-                        <SidebarMenuSub>
-                          {item.items.map((course) => (
-                            <Collapsible key={course.title}>
-                              <SidebarMenuSubItem>
-                                <CollapsibleTrigger asChild>
-                                  <SidebarMenuSubButton>
-                                    {course.title}
-                                  </SidebarMenuSubButton>
-                                </CollapsibleTrigger>
-
-                                {course.items && course.items.length > 0 && (
-                                  <CollapsibleContent>
-                                    <SidebarMenuSub>
-                                      {course.items.map((file) => (
-                                        <SidebarMenuSubItem key={file.title}>
-                                          <SidebarMenuSubButton asChild>
-                                            <a href={file.url}>{file.title}</a>
-                                          </SidebarMenuSubButton>
-                                        </SidebarMenuSubItem>
-                                      ))}
-                                    </SidebarMenuSub>
-                                  </CollapsibleContent>
-                                )}
-                              </SidebarMenuSubItem>
-                            </Collapsible>
-                          ))}
-                        </SidebarMenuSub>
-                      </CollapsibleContent>
-                    </SidebarMenuItem>
-                  </Collapsible>
-                );
-              } else {
-                return (
-                  <Collapsible key={item.title}>
-                    <SidebarMenuItem>
-                      <CollapsibleTrigger asChild>
-                        <SidebarMenuButton>
-                          {item.title}{' '}
-                          <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
-                        </SidebarMenuButton>
-                      </CollapsibleTrigger>
-                      {item.items?.length ? (
-                        <CollapsibleContent>
-                          <SidebarMenuSub>
-                            {item.items.map((subItem) => (
-                              <SidebarMenuSubItem key={subItem.title}>
+            {navMain.map((item) => (
+              <Collapsible key={item.title} defaultOpen>
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      {item.title}{' '}
+                      <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                  {item.items && (
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {item.items.map((course) => (
+                          <Collapsible key={course.title}>
+                            <SidebarMenuSubItem>
+                              <div className="flex justify-between items-center w-full">
                                 <SidebarMenuSubButton asChild>
-                                  <a href={subItem.url}>{subItem.title}</a>
+                                  <a href={course.url}>{course.title}</a>
                                 </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
-                          </SidebarMenuSub>
-                        </CollapsibleContent>
-                      ) : null}
-                    </SidebarMenuItem>
-                  </Collapsible>
-                );
-              }
-            })}
+                                {course.items && course.items.length > 0 && (
+                                  <CollapsibleTrigger asChild>
+                                    <SidebarMenuSubButton>
+                                      <Plus className="size-4 ml-2" />
+                                    </SidebarMenuSubButton>
+                                  </CollapsibleTrigger>
+                                )}
+                              </div>
+                              {course.items && (
+                                <CollapsibleContent>
+                                  <SidebarMenuSub>
+                                    {course.items.map((file) => (
+                                      <SidebarMenuSubItem key={file.title}>
+                                        <SidebarMenuSubButton asChild>
+                                          <a href={file.url}>{file.title}</a>
+                                        </SidebarMenuSubButton>
+                                      </SidebarMenuSubItem>
+                                    ))}
+                                  </SidebarMenuSub>
+                                </CollapsibleContent>
+                              )}
+                            </SidebarMenuSubItem>
+                          </Collapsible>
+                        ))}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  )}
+                </SidebarMenuItem>
+              </Collapsible>
+            ))}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
