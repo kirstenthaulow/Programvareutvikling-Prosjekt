@@ -1,12 +1,10 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useState, ChangeEvent, FormEvent } from 'react';
-import { deleteFile } from './utils/supabase';
+import { useState, ChangeEvent, FormEvent, useEffect } from 'react';
+import { deleteFile, getFileByPath } from './utils/supabase';
 import supabase from './utils/supabase';
 import Header from './components/Header';
-import './editNote.css';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { addComment, getComments, deleteComment } from './utils/comments';
+import { Comment } from './types/global';
 
 function EditNote() {
   const { course: courseName, file: fileName } = useParams<{
@@ -14,17 +12,20 @@ function EditNote() {
     file: string;
   }>();
   const navigate = useNavigate();
-  const [file, setFile] = useState<File | null>(null);
+  const [fileID, setFileID] = useState<string | null>(null);
+  const [newFile, setNewFile] = useState<File | null>(null);
+  const [commentInput, setCommentInput] = useState('');
+  const [comments, setComments] = useState<Comment[]>([]);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
-      setFile(event.target.files[0]); // Store the selected file
+      setNewFile(event.target.files[0]);
     }
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!file || !courseName || !fileName) {
+    if (!newFile || !courseName || !fileName) {
       console.log('No file selected');
       return;
     }
@@ -32,7 +33,7 @@ function EditNote() {
     try {
       const { data, error } = await supabase.storage
         .from('Notater')
-        .upload(`${courseName}/${file.name}`, file);
+        .upload(`${courseName}/${newFile.name}`, newFile);
 
       if (error) {
         console.error('Upload failed:', error.message);
@@ -46,35 +47,77 @@ function EditNote() {
     }
   };
 
+  async function fetchComments() {
+    if (courseName && fileName) {
+      const file = await getFileByPath(courseName, fileName);
+      if (file) {
+        setFileID(file?.id);
+        const commentsData = await getComments(file?.id);
+        setComments(
+          commentsData.map((comment: Comment) => ({
+            ...comment,
+          }))
+        );
+      }
+    }
+  }
+
+  async function removeComment(comment: Comment) {
+    await deleteComment(comment.id);
+    await fetchComments();
+  }
+
+  const handleCommentSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = commentInput.trim();
+    if (!trimmed) {
+      console.error('Comment is empty');
+      return;
+    }
+    if (!fileID) {
+      console.error('No file ID');
+      return;
+    }
+
+    await addComment(fileID, trimmed);
+    await fetchComments();
+    setCommentInput('');
+  };
+
+  useEffect(() => {
+    fetchComments();
+  }, [courseName, fileName]);
+
   return (
     <>
       <Header />
-      <div className="mx-auto max-w-screen-md p-4">
-        <h1 className="text-2xl font-bold mb-4">Edit Note</h1>
+      <div className="mx-4 mt-6 w-300">
+        <h1 className="text-6xl font-bold mb-10 text-center">EDIT NOTE</h1>
 
-        <p className="mb-2">
+        <p className="text-4xl mb-8 text-center">
           <strong>Course:</strong> {courseName}
         </p>
-        <p className="mb-4">
+        <p className="text-3xl mb-8 text-center">
           <strong>File:</strong> {fileName}
         </p>
 
-        {/* Knapper for å åpne og slette fil */}
-        <div className="flex gap-2 mb-6">
-          <Button
+        <div className="flex flex-col md:flex-row items-start gap-3 mb-6">
+          <button
+            className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 w-150"
             onClick={() => {
               const { data } = supabase.storage
                 .from('Notater')
                 .getPublicUrl(`${courseName}/${fileName}`);
-              if (data?.publicUrl) {
+              if (data) {
                 window.open(data.publicUrl, '_blank');
               }
             }}
           >
             Open File
-          </Button>
-          <Button
-            variant="destructive"
+          </button>
+
+          <button
+            className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
             onClick={async () => {
               if (courseName && fileName) {
                 await deleteFile(courseName, fileName);
@@ -86,25 +129,81 @@ function EditNote() {
             }}
           >
             Delete File
-          </Button>
+          </button>
         </div>
 
-        {/* Skjema for å erstatte filen */}
-        <div className="mb-2 font-medium">Replace file:</div>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="fileUpload" className="block text-sm font-medium">
-              Select file
-            </Label>
-            <Input
-              id="fileUpload"
-              type="file"
-              onChange={handleFileChange}
-              className="mt-1"
+        <div className="mb-8">
+          <p className="mb-2 font-medium">Replace file:</p>
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col sm:flex-row items-start sm:items-center gap-3"
+          >
+            <div className="flex items-center gap-4">
+              <label className="bg-blue-500 text-white px-3 py-2 rounded-md hover:bg-blue-600 cursor-pointer">
+                Velg fil
+                <input
+                  type="file"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+              </label>
+              <span className="text-gray-600 text-sm">
+                {newFile ? newFile.name : 'Ingen fil valgt'}
+              </span>
+            </div>
+
+            <button
+              type="submit"
+              className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+            >
+              Upload File
+            </button>
+          </form>
+        </div>
+
+        <div className="max-w-xl mx-auto">
+          <h2 className="text-2xl font-semibold mb-4 text-center">Comments</h2>
+
+          <form
+            onSubmit={handleCommentSubmit}
+            className="flex flex-col gap-2 mb-6"
+          >
+            <textarea
+              value={commentInput}
+              onChange={(e) => setCommentInput(e.target.value)}
+              placeholder="Write a comment..."
+              className="border p-2 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+              rows={3}
             />
+            <button
+              type="submit"
+              className="self-end px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+            >
+              Submit
+            </button>
+          </form>
+
+          <div className="flex flex-col gap-4">
+            {comments.length === 0 ? (
+              <p className="text-gray-500 text-center">No comments yet.</p>
+            ) : (
+              comments.map((comment, index) => (
+                <div key={index} className="border p-3 rounded-md shadow-sm">
+                  <p className="text-gray-800">{comment.comment}</p>
+                  <p className="text-gray-500 text-sm">
+                    {new Date(comment.created_at).toLocaleString()}
+                  </p>
+                  <button
+                    onClick={removeComment.bind(null, comment)}
+                    className="text-red-500 hover:text-red-700"
+                  >
+                    Delete
+                  </button>
+                </div>
+              ))
+            )}
           </div>
-          <Button type="submit">Upload File</Button>
-        </form>
+        </div>
       </div>
     </>
   );

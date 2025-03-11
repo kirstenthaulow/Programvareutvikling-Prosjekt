@@ -1,12 +1,10 @@
-import Header from './components/Header';
+// import Header from './components/Header';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
-import { getFavorited, getFiles } from './utils/supabase';
+import { getFiles } from './utils/supabase';
+import { getFavorited } from './utils/favorites';
 import Heart from './components/Heart';
-//import './components/uploadFileButton.css';
 import { FileObjectWithFavorite } from './types/global';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/app-sidebar';
 import NotesCard from '@/components/NotesCard';
 
 function Notes() {
