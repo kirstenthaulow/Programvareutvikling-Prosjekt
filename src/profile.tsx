@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
-import Header from './components/Header';
 import supabase from './utils/supabase';
 
 function Profile() {
@@ -28,35 +27,58 @@ function Profile() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
+    <div className="container mx-auto py-8 px-90">
+      {/* Større max-width og mer padding for større "ramme" */}
+      <div className="w-full max-w-4xl bg-white rounded-lg shadow-md p-8">
+        <h1 className="text-3xl font-bold mb-6 flex items-center gap-2">
+          <span role="img" aria-label="profile">
+            👤
+          </span>
+          <span>Profile</span>
+        </h1>
 
-      <div className="flex-1 container mx-auto px-4 py-8">
-        <div className="bg-white rounded shadow p-15">
-          <h1 className="text-3xl font-bold mb-4 flex items-center gap-2">
-            <span role="img" aria-label="profile">
-              👤
-            </span>
-            <span>Profile</span>
-          </h1>
-          <p className="mb-4 text-base">Email: {session.user.email}</p>
-
-          <h2 className="mb-2 text-lg font-semibold">Shared notes</h2>
-          <p className="text-sm text-gray-600 mb-6">
-            Your shared notes will be shown here
-          </p>
-
-          <div className="flex justify-end">
-            <button
-              onClick={async () => {
-                await supabase.auth.signOut();
-                navigate('/login');
-              }}
-              className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded"
-            >
-              Log Out
-            </button>
+        <div className="mb-8">
+          <div className="p-4 bg-gray-50 rounded-lg mb-4">
+            <p className="text-lg">
+              <strong>Email:</strong> {session.user.email}
+            </p>
           </div>
+          <div className="p-4 bg-gray-50 rounded-lg">
+            <p className="text-lg">
+              <strong>Account ID:</strong> {session.user.id.substring(0, 8)}...
+            </p>
+          </div>
+        </div>
+
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold mb-4">Shared notes</h2>
+          <div className="p-6 border border-gray-200 rounded-lg bg-gray-50 text-center">
+            <p className="text-gray-600">
+              Your shared notes will be shown here
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-between">
+          <button
+            onClick={() => {
+              // Her legger du inn logikk for å slette kontoen
+              console.log('Delete Account clicked');
+            }}
+            className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-md transition-colors"
+          >
+            Delete Account
+          </button>
+
+          <button
+            onClick={async () => {
+              await supabase.auth.signOut();
+              navigate('/login');
+            }}
+            className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-md transition-colors"
+          >
+            Log Out
+          </button>
         </div>
       </div>
     </div>
