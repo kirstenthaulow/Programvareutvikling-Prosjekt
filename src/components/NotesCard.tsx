@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Star } from 'lucide-react';
 
 import {
@@ -10,18 +11,26 @@ import {
 } from '@/components/ui/card';
 
 interface NotesCardProps {
+  course: string;
   notesName: string;
   onClick: () => void;
-  onStarClick: () => void;
   averageRating?: number;
 }
 
 const NotesCard: React.FC<NotesCardProps> = ({
+  course,
   notesName,
   onClick,
-  onStarClick,
   averageRating = 0,
 }) => {
+  const navigate = useNavigate();
+
+  // Define the handleStarClick function
+  const handleStarClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent card click
+    navigate(`/${course}`);
+  };
+
   return (
     <Card
       className="w-[350px] shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-shadow h-[250px] relative"
@@ -39,10 +48,7 @@ const NotesCard: React.FC<NotesCardProps> = ({
       {/* ⭐ Star in bottom right with hover effect */}
       <div className="absolute bottom-3 right-3">
         <div
-          onClick={(e) => {
-            e.stopPropagation(); // Prevent card click
-            onStarClick();
-          }}
+          onClick={handleStarClick}
           className="relative w-16 h-16 cursor-pointer group" // Add group for hover
         >
           {/* Star icon */}

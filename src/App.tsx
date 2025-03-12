@@ -10,6 +10,8 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import Page from './app/dashboard/page';
 import Header from './components/Header';
+import Rating from './rating';
+
 
 function App() {
   const location = useLocation();
@@ -39,6 +41,7 @@ function App() {
               <Route path="/:course/:file" element={<EditNote />} />
               <Route path="/fileUpload/:course" element={<FileUpload />} />
               <Route path="/dashboard" element={<Page />} />
+              <Route path="/rating/:course" element={<Rating />} /> 
             </Routes>
           </div>
         </div>
