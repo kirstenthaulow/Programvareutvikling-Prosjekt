@@ -7,8 +7,11 @@ import Profile from './profile';
 import EditNote from './editNote';
 import Favorites from './favorites';
 import { SidebarProvider } from '@/components/ui/sidebar';
+import Groups from './groups';
 import Rating from './rating';
+import SharedNotes from './sharedNotes';
 import { AppSidebar } from '@/components/app-sidebar';
+import UploadFileGroups from './uploadFileGroups';
 import Page from './app/dashboard/page';
 import Index from './index';
 import Header from './components/Header';
@@ -36,11 +39,22 @@ function App() {
                   <Route path="/index" element={<Index />} />
                   <Route path="/favorites" element={<Favorites />} />
                   <Route path="/coursesPage" element={<CoursesPage />} />
+                  <Route path="/groups" element={<Groups />} />
+                  <Route path="/sharednotes" element={<Groups />} />
                   <Route path="/:course" element={<SingleCourse />} />
                   <Route path="/:course/:file" element={<EditNote />} />
                   <Route path="/fileUpload/:course" element={<FileUpload />} />
                   <Route path="/:course/:file/rating" element={<Rating />} />
+                  <Route path="/:course/:profile/groups" element={<Rating />} />
+                  <Route
+                    path="/sharedNotes/:groupId"
+                    element={<SharedNotes />}
+                  />
                   <Route path="/dashboard" element={<Page />} />
+                  <Route
+                    path="/uploadFileGroups/:groupId"
+                    element={<UploadFileGroups />}
+                  />
                 </Routes>
               </div>
             </main>
