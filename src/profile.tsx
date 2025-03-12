@@ -2,44 +2,18 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import supabase from './utils/supabase';
-import { toast } from "react-toastify";
+import { toast } from 'react-toastify';
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);
   const navigate = useNavigate();
 
-  const [loading, setLoading] = useState(false);
-
   const handleDeleteAccount = async () => {
-    setLoading(true);
-
-    const { data: user, error } = await supabase.auth.getUser();
-
-    if (error || !user?.user) {
-      toast.error("Error fetching user data.");
-      setLoading(false);
-      return;
-    }
-
-    const response = await fetch("YOUR_EDGE_FUNCTION_URL", {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ userId: user.user.id }),
-    });
-
-    const result = await response.json();
-
-    if (response.ok) {
-      toast.success("Account deleted successfully.");
-      await supabase.auth.signOut();
-      window.location.href = "/"; // Redirect to homepage after deletion
-    } else {
-      toast.error(`Error: ${result.error}`);
-    }
-
-    setLoading(false);
+    if (!session) return;
+    await supabase.rpc('delete_user');
+    await supabase.auth.signOut();
+    navigate('/login');
+    toast.info('Account deleted');
   };
 
   useEffect(() => {
