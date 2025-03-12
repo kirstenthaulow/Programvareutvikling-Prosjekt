@@ -14,8 +14,12 @@ interface Note extends FileObject {
   course_id: string;
 }
 interface Comment extends FileObject {
+  id: string;
   author_id: string;
   comment: string;
   created_at: string;
-  id: string;
+}
+
+interface Rating extends Comment {
+  rating: number;
 }
