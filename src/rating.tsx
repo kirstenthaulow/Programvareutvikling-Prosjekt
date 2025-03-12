@@ -17,28 +17,40 @@ function Rating() {
     if (courseName && fileName) {
       const file = await getFileByPath(courseName, fileName);
       if (file) {
-        setFileID(file?.id);
+        setFileID(file.id);
       }
     }
   }, [courseName, fileName]);
 
   useEffect(() => {
     fetchFileID();
-  }, [courseName, fileName, fetchFileID]);
+  }, [fetchFileID]);
 
   return (
     <SidebarProvider>
-      <AppSidebar />
-      <div className="flex flex-col flex-1">
-        <Header />
-        <div className="flex flex-1 justify-center items-center p-4">
-          <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-            <h1 className="text-2xl font-bold mb-4">Rate the Note</h1>
+  <div className="flex flex-1 h-screen"> {/* Wrapper for sidebar + content */}
+    <AppSidebar />
+    <div className="flex flex-col flex-1">
+      <Header />
+      <div className="container mx-auto px-6 py-6">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-6xl font-bold mb-10 text-center">RATE NOTE</h1>
+
+          <p className="text-4xl mb-8 text-center">
+            <strong>Course:</strong> {courseName}
+          </p>
+          <p className="text-3xl mb-8 text-center">
+            <strong>File:</strong> {fileName}
+          </p>
+
+          <div className="bg-white p-6 rounded-lg w-full">
             {fileID && <Ratings fileID={fileID} />}
           </div>
         </div>
       </div>
-    </SidebarProvider>
+    </div>
+  </div>
+</SidebarProvider>
   );
 }
 
