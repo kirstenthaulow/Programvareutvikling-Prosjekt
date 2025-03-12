@@ -95,9 +95,10 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
 
   const filteredCourses = courseItems
     .map((course) => {
-      const filteredFiles = course.items?.filter((file) =>
-        file.title.toLowerCase().includes(searchQuery.toLowerCase())
-      ) || [];
+      const filteredFiles =
+        course.items?.filter((file) =>
+          file.title.toLowerCase().includes(searchQuery.toLowerCase())
+        ) || [];
 
       if (
         course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -136,7 +137,10 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <Searchbar value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+        <Searchbar
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
       </SidebarHeader>
 
       <SidebarContent>
@@ -146,10 +150,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               <Collapsible key={item.title} defaultOpen>
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
-                      {item.title}{' '}
-    
-                    </SidebarMenuButton>
+                    <SidebarMenuButton>{item.title} </SidebarMenuButton>
                   </CollapsibleTrigger>
                   {item.items && (
                     <CollapsibleContent>
