@@ -2,10 +2,45 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import supabase from './utils/supabase';
+import { toast } from "react-toastify";
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);
   const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(false);
+
+  const handleDeleteAccount = async () => {
+    setLoading(true);
+
+    const { data: user, error } = await supabase.auth.getUser();
+
+    if (error || !user?.user) {
+      toast.error("Error fetching user data.");
+      setLoading(false);
+      return;
+    }
+
+    const response = await fetch("YOUR_EDGE_FUNCTION_URL", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ userId: user.user.id }),
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+      toast.success("Account deleted successfully.");
+      await supabase.auth.signOut();
+      window.location.href = "/"; // Redirect to homepage after deletion
+    } else {
+      toast.error(`Error: ${result.error}`);
+    }
+
+    setLoading(false);
+  };
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -61,10 +96,7 @@ function Profile() {
 
         <div className="flex justify-between">
           <button
-            onClick={() => {
-              // Her legger du inn logikk for å slette kontoen
-              console.log('Delete Account clicked');
-            }}
+            onClick={handleDeleteAccount}
             className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-md transition-colors"
           >
             Delete Account
