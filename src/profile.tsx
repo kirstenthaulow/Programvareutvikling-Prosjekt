@@ -78,27 +78,7 @@ function Profile() {
             </div>
           </div>
 
-          <div className="flex justify-between pt-2">
-            <button
-              onClick={() => {
-                console.log('Delete Account clicked');
-              }}
-              className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-md transition-colors"
-            >
-              Delete Account
-            </button>
-
-            <button
-              onClick={async () => {
-                await supabase.auth.signOut();
-                navigate('/login');
-              }}
-              className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-md transition-colors"
-            >
-              Log Out
-            </button>
-          </div>
-        </div>
+       </div>
 
         <div className="flex justify-between">
           <button
