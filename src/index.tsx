@@ -9,7 +9,6 @@ function Index() {
 
   const fetchRecommendedItems = useCallback(async () => {
     const mostFavoritedCourse = await getMostFavoritedCourse();
-    console.log(mostFavoritedCourse);
     if (mostFavoritedCourse != null) {
       const recommendedItems = await getRecommendations(mostFavoritedCourse);
       setNotes(

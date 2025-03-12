@@ -2,10 +2,19 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import supabase from './utils/supabase';
+import { toast } from 'react-toastify';
 
 function Profile() {
   const [session, setSession] = useState<Session | null>(null);
   const navigate = useNavigate();
+
+  const handleDeleteAccount = async () => {
+    if (!session) return;
+    await supabase.rpc('delete_user');
+    await supabase.auth.signOut();
+    navigate('/login');
+    toast.info('Account deleted');
+  };
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -61,10 +70,7 @@ function Profile() {
 
         <div className="flex justify-between">
           <button
-            onClick={() => {
-              // Her legger du inn logikk for å slette kontoen
-              console.log('Delete Account clicked');
-            }}
+            onClick={handleDeleteAccount}
             className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-md transition-colors"
           >
             Delete Account
