@@ -43,40 +43,43 @@ function FileUpload() {
   };
 
   return (
-    <div>
-      <h1
-        className="text-4xl mb-6 text-center mt-8"
-        style={{
-          marginRight: open ? '8rem' : '0', // Same as CoursesPage!
-        }}
-      >
-        Upload your note here!
-      </h1>
+    <div
+      className={`min-h-screen transition-all duration-300 ${
+        open ? 'ml-64' : 'ml-16'
+      } px-8 py-12`}
+    >
+      <div className="text-center mb-12">
+        <h1 className="text-5xl font-bold mb-4">Upload your note here!</h1>
+        <p className="text-lg text-gray-700">
+          Choose a file and upload it to {course} folder.
+        </p>
+      </div>
 
-      <div className="flex justify-center p-3.5">
-        {' '}
-        {/* Same pattern as CoursesPage */}
-        <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex items-center space-x-4">
-              <label className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">
-                Choose File
-                <input
-                  type="file"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-              </label>
-              <span className="text-gray-700">{fileName}</span>
-            </div>
-            <button
-              type="submit"
-              className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full"
+      <div className="max-w-lg mx-auto bg-white p-8 rounded shadow">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="flex items-center space-x-4">
+            <label
+              htmlFor="file-upload"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded cursor-pointer"
             >
-              Upload File
-            </button>
-          </form>
-        </div>
+              Choose File
+            </label>
+            <span className="text-gray-700">{fileName}</span>
+            <input
+              id="file-upload"
+              type="file"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="bg-green-500 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded w-full"
+          >
+            Upload File
+          </button>
+        </form>
       </div>
     </div>
   );
