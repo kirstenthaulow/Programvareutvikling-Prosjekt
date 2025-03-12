@@ -39,7 +39,7 @@ const Ratings: React.FC<RatingsProps> = ({ fileID }) => {
   }, [fetchRatings]);
 
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="w-full">
       <h2 className="text-2xl font-semibold mb-4 text-center">Ratings</h2>
 
       <form onSubmit={handleRatingSubmit} className="flex flex-col gap-2 mb-6">
@@ -48,7 +48,7 @@ const Ratings: React.FC<RatingsProps> = ({ fileID }) => {
             <button
               key={star}
               type="button"
-              className={`text-2xl ${
+              className={`text-4xl ${
                 ratingInput != null && star <= ratingInput
                   ? 'text-yellow-500'
                   : 'text-gray-400'
