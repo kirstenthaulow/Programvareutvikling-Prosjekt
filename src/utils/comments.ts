@@ -23,7 +23,7 @@ async function addComment(product_id: string, comment: string) {
 
   const { data, error } = await supabase
     .from('Comments')
-    .insert([{ author_id: userId, product_id: product_id, comment: comment }]);
+    .insert([{ product_id: product_id, comment: comment }]);
 
   if (error) {
     throw new Error(`Error adding comment: ${error.message}`);
