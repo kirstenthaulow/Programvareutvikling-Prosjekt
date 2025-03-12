@@ -1,3 +1,4 @@
+import { Rating } from '@/types/global';
 import supabase from './supabase';
 
 async function getRatings(product_id: string) {
@@ -43,4 +44,13 @@ async function deleteRating(rating_id: string) {
   }
 }
 
-export { getRatings, addRating, deleteRating };
+async function averageRating(product_id: string) {
+  const ratings = await getRatings(product_id);
+  const total = ratings.reduce(
+    (acc: number, rating: Rating) => acc + rating.rating,
+    0
+  );
+  return total / ratings.length;
+}
+
+export { getRatings, addRating, deleteRating, averageRating };

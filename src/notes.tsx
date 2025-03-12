@@ -4,6 +4,7 @@ import { getFiles } from './utils/supabase';
 import { getFavorited } from './utils/favorites';
 import { FileObjectWithFavorite } from './types/global';
 import NotesCard from '@/components/NotesCard';
+import { averageRating } from './utils/ratings';
 
 function Notes() {
   const { course } = useParams<{ course: string }>();
@@ -19,14 +20,16 @@ function Notes() {
       const favoritedIDs = favoritedFiles.map(
         (favorite) => favorite.product_id
       );
+      const allFiles = await Promise.all(
+        filesData.map(async (file) => ({
+          ...file,
+          isFavorited: favoritedIDs.includes(file.id),
+          averageRating: (await averageRating(file.id)) || 0,
+        }))
+      );
 
       if (filesData && favoritedFiles) {
-        setFiles(
-          filesData.map((file) => ({
-            ...file,
-            isFavorited: favoritedIDs.includes(file.id),
-          }))
-        );
+        setFiles(allFiles);
       }
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -62,6 +65,7 @@ function Notes() {
                   )
                 );
               }}
+              averageRating={file.averageRating}
             />
           ))}
         </div>
