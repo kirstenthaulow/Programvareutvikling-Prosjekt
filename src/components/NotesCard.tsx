@@ -13,18 +13,14 @@ import Heart from './Heart';
 import { FileObjectWithFavorite } from '@/types/global';
 
 interface NotesCardProps {
-  course: string;
-  notesName: string;
   file: FileObjectWithFavorite;
-  onClick: () => void;
+  onToggle: (file: FileObjectWithFavorite) => void;
   averageRating?: number;
 }
 
 const NotesCard: React.FC<NotesCardProps> = ({
-  course,
-  notesName,
   file,
-  onClick,
+  onToggle,
   averageRating = 0,
 }) => {
   const navigate = useNavigate();
@@ -32,16 +28,16 @@ const NotesCard: React.FC<NotesCardProps> = ({
   // Define the handleStarClick function
   const handleStarClick = (e: React.MouseEvent) => {
     e.stopPropagation(); // Prevent card click
-    navigate(`/${course}`);
+    navigate(`/${file.course_id}/${file.name}/rating`);
   };
 
   return (
     <Card
       className="w-[350px] shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-shadow h-[250px] relative"
-      onClick={onClick}
+      onClick={() => navigate(`/${file.course_id}/${file.name}`)}
     >
       <CardHeader>
-        <CardTitle className="text-2xl">{notesName}</CardTitle>
+        <CardTitle className="text-2xl">{file.name}</CardTitle>
         <div className="absolute top-2 right-2">
           <Heart file={file} onToggle={onToggle} />
         </div>
@@ -54,7 +50,7 @@ const NotesCard: React.FC<NotesCardProps> = ({
 
       {/* ⭐ Star in bottom right with hover effect */}
       <div className="absolute bottom-3 right-3">
-        <div
+        <button
           onClick={handleStarClick}
           className="relative w-16 h-16 cursor-pointer group" // Add group for hover
         >
