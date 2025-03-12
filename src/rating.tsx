@@ -1,11 +1,20 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import Header from './components/Header';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 
 function Rating() {
-  const { course } = useParams<{ course: string }>();
+  const { course: courseName, file: fileName } = useParams<{
+    course: string;
+    file: string;
+  }>();
   const navigate = useNavigate();
+  const [rating, setRating] = useState(0);
+
+  const handleStarClick = (star: number) => {
+    setRating(star);
+  };
 
   return (
     <SidebarProvider>
@@ -19,15 +28,16 @@ function Rating() {
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
-                  className="text-2xl text-gray-400"
+                  className={`text-2xl ${
+                    star <= rating ? 'text-yellow-500' : 'text-gray-400'
+                  }`}
+                  onClick={() => handleStarClick(star)}
                 >
                   ★
                 </button>
               ))}
             </div>
-            <button
-              className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
-            >
+            <button className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
               Submit Rating
             </button>
           </div>

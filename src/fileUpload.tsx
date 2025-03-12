@@ -53,7 +53,9 @@ function FileUpload() {
         Upload your note here!
       </h1>
 
-      <div className="flex justify-center p-3.5"> {/* Same pattern as CoursesPage */}
+      <div className="flex justify-center p-3.5">
+        {' '}
+        {/* Same pattern as CoursesPage */}
         <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex items-center space-x-4">

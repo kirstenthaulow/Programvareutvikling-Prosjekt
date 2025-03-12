@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Favorite } from './types/global';
 import { getFavorited } from './utils/favorites';
 import Header from './components/Header';
@@ -7,7 +6,6 @@ import NotesCard from './components/NotesCard';
 
 const Favorites = () => {
   const [files, setFiles] = useState<Favorite[]>([]);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchFavoritedFiles = async () => {
@@ -27,9 +25,7 @@ const Favorites = () => {
           {files.map((item, index) => (
             <NotesCard
               key={index}
-              notesName={item.name}
               file={{ ...item, isFavorited: false }}
-              onClick={() => navigate(`/${item.course_id}/${item.name}`)}
               onToggle={(isFavorited) => {
                 setFiles((prevNotes) =>
                   prevNotes.map((f) =>

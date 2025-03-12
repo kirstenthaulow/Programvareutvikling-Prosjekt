@@ -1,5 +1,4 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Note } from './types/global';
 import { getMostFavoritedCourse, getRecommendations } from './utils/favorites';
 import Header from './components/Header';
@@ -7,7 +6,6 @@ import NotesCard from './components/NotesCard';
 
 function Index() {
   const [notes, setNotes] = useState<Note[]>([]);
-  const navigate = useNavigate();
 
   const fetchRecommendedItems = useCallback(async () => {
     const mostFavoritedCourse = await getMostFavoritedCourse();
@@ -35,9 +33,7 @@ function Index() {
           {notes.map((item, index) => (
             <NotesCard
               key={index}
-              notesName={item.name}
               file={{ ...item, isFavorited: false }}
-              onClick={() => navigate(`/${item.course_id}/${item.name}`)}
               onToggle={(isFavorited) => {
                 setNotes((prevNotes) =>
                   prevNotes.map((f) =>

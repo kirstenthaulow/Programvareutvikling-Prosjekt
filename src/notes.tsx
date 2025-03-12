@@ -54,9 +54,7 @@ function Notes() {
           {files.map((file, index) => (
             <NotesCard
               key={index}
-              notesName={file.name}
               file={file}
-              onClick={() => navigate(`/${course}/${file.name}`)}
               onToggle={(isFavorited) => {
                 setFiles((prevFiles) =>
                   prevFiles.map((f) =>

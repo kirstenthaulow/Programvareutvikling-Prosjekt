@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Login from './login';
 import CoursesPage from './courses';
 import SingleCourse from './notes';
@@ -12,7 +12,6 @@ import Page from './app/dashboard/page';
 import Index from './index';
 import Header from './components/Header';
 import Rating from './rating';
-
 
 function App() {
   // const location = useLocation();
@@ -41,9 +40,9 @@ function App() {
               <Route path="/coursesPage" element={<CoursesPage />} />
               <Route path="/:course" element={<SingleCourse />} />
               <Route path="/:course/:file" element={<EditNote />} />
+              <Route path="/:course/:file/rating" element={<Rating />} />
               <Route path="/fileUpload/:course" element={<FileUpload />} />
               <Route path="/dashboard" element={<Page />} />
-              <Route path="/rating/:course" element={<Rating />} /> 
             </Routes>
           </div>
         </div>

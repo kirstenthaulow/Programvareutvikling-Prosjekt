@@ -14,7 +14,7 @@ import { FileObjectWithFavorite } from '@/types/global';
 
 interface NotesCardProps {
   file: FileObjectWithFavorite;
-  onToggle: (file: FileObjectWithFavorite) => void;
+  onToggle: (isFavorited: boolean) => void;
   averageRating?: number;
 }
 
@@ -65,7 +65,7 @@ const NotesCard: React.FC<NotesCardProps> = ({
           <span className="absolute inset-0 flex items-center justify-center text-black font-bold text-sm pointer-events-none">
             {averageRating.toFixed(1)}
           </span>
-        </div>
+        </button>
       </div>
     </Card>
   );
