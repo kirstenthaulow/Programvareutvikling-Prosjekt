@@ -38,35 +38,33 @@ const NotesCard: React.FC<NotesCardProps> = ({
     >
       <CardHeader>
         <CardTitle className="text-2xl">{file.name}</CardTitle>
-        <div className="absolute top-2 right-2">
-          <Heart file={file} onToggle={onToggle} />
-        </div>
       </CardHeader>
-      <CardContent>
-        <CardDescription className="text-1xl">
-          Her skal fagnavnet komme
-        </CardDescription>
-      </CardContent>
 
-      {/* ⭐ Star in bottom right with hover effect */}
-      <div className="absolute bottom-3 right-3">
-        <button
-          onClick={handleStarClick}
-          className="relative w-16 h-16 cursor-pointer group" // Add group for hover
-        >
-          {/* Star icon */}
-          <Star
-            fill="#fddb5b" // Normal color
-            stroke="black" // Black outline
-            strokeWidth={1.0}
-            className="w-full h-full group-hover:fill-[#fbbf24] transition-colors duration-200" // Darker on hover
-          />
-          {/* Rating inside star */}
-          <span className="absolute inset-0 flex items-center justify-center text-black font-bold text-sm pointer-events-none">
-            {averageRating.toFixed(1)}
-          </span>
-        </button>
-      </div>
+      <CardContent className="flex flex-col h-full justify-between">
+        <CardDescription className="text-1xl">
+        </CardDescription>
+
+        {/* Heart and star */}
+        <div className="flex gap-3 justify-end items-center">
+          <Heart file={file} onToggle={onToggle} />
+          <button
+            onClick={handleStarClick}
+            className="relative w-16 h-16 border-white-300 rounded-full flex items-center justify-center hover:bg-white-100 transition group"
+          >
+            {/* Star icon */}
+            <Star
+              fill="#fddb5b"
+              stroke="black"
+              strokeWidth={1.0}
+              className="w-13 h-13 group-hover:fill-[#fbbf24] transition-colors duration-200"
+            />
+            {/* Rating inside star */}
+            <span className="absolute inset-0 flex items-center justify-center text-black font-bold text-sm pointer-events-none">
+              {averageRating.toFixed(1)}
+            </span>
+          </button>
+        </div>
+      </CardContent>
     </Card>
   );
 };

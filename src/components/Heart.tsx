@@ -22,7 +22,10 @@ const Heart: React.FC<HeartProps> = ({ file, onToggle }) => {
       onClick={handleClick}
       style={{ border: 'none', background: 'none', cursor: 'pointer' }}
     >
-      <FaHeart color={file.isFavorited ? 'red' : 'gray'} size={24} />
+      <FaHeart
+        color={file.isFavorited ? 'red' : 'gray'}
+        size={32} // <-- Juster størrelsen her (32px for større hjerte)
+      />
     </button>
   );
 };
