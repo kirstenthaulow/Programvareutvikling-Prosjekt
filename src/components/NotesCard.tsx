@@ -9,10 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import Heart from './Heart';
+import { FileObjectWithFavorite } from '@/types/global';
 
 interface NotesCardProps {
   course: string;
   notesName: string;
+  file: FileObjectWithFavorite;
   onClick: () => void;
   averageRating?: number;
 }
@@ -20,6 +23,7 @@ interface NotesCardProps {
 const NotesCard: React.FC<NotesCardProps> = ({
   course,
   notesName,
+  file,
   onClick,
   averageRating = 0,
 }) => {
@@ -38,6 +42,9 @@ const NotesCard: React.FC<NotesCardProps> = ({
     >
       <CardHeader>
         <CardTitle className="text-2xl">{notesName}</CardTitle>
+        <div className="absolute top-2 right-2">
+          <Heart file={file} onToggle={onToggle} />
+        </div>
       </CardHeader>
       <CardContent>
         <CardDescription className="text-1xl">

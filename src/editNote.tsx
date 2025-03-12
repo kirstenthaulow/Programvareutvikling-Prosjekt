@@ -1,5 +1,11 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useState, ChangeEvent, FormEvent, useEffect } from 'react';
+import {
+  useState,
+  ChangeEvent,
+  FormEvent,
+  useEffect,
+  useCallback,
+} from 'react';
 import { deleteFile, getFileByPath } from './utils/supabase';
 import supabase from './utils/supabase';
 import Header from './components/Header';
@@ -47,7 +53,7 @@ function EditNote() {
     }
   };
 
-  async function fetchComments() {
+  const fetchComments = useCallback(async () => {
     if (courseName && fileName) {
       const file = await getFileByPath(courseName, fileName);
       if (file) {
@@ -60,7 +66,7 @@ function EditNote() {
         );
       }
     }
-  }
+  }, [courseName, fileName]);
 
   async function removeComment(comment: Comment) {
     await deleteComment(comment.id);
@@ -86,7 +92,7 @@ function EditNote() {
 
   useEffect(() => {
     fetchComments();
-  }, [courseName, fileName]);
+  }, [courseName, fileName, fetchComments]);
 
   return (
     <>

@@ -13,7 +13,7 @@ function Login() {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       if (session) {
-        navigate('/courcesPage');
+        navigate('/index');
       }
     });
 
@@ -22,7 +22,7 @@ function Login() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
       if (session) {
-        navigate('/courcesPage');
+        navigate('/index');
       }
     });
 

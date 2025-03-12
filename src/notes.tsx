@@ -1,9 +1,7 @@
-// import Header from './components/Header';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import { getFiles } from './utils/supabase';
 import { getFavorited } from './utils/favorites';
-import Heart from './components/Heart';
 import { FileObjectWithFavorite } from './types/global';
 import NotesCard from '@/components/NotesCard';
 
@@ -57,22 +55,16 @@ function Notes() {
             <NotesCard
               key={index}
               notesName={file.name}
+              file={file}
               onClick={() => navigate(`/${course}/${file.name}`)}
-            >
-              <Heart
-                isFavorited={file.isFavorited}
-                course={course || ''}
-                file={file.name}
-                onToggle={(isFavorited) => {
-                  setFiles((prevFiles) =>
-                    prevFiles.map((f) =>
-                      f.name === file.name ? { ...f, isFavorited } : f
-                    )
-                  );
-                }}
-              />
-              {file.name}
-            </NotesCard>
+              onToggle={(isFavorited) => {
+                setFiles((prevFiles) =>
+                  prevFiles.map((f) =>
+                    f.name === file.name ? { ...f, isFavorited } : f
+                  )
+                );
+              }}
+            />
           ))}
         </div>
       </div>
