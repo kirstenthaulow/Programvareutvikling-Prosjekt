@@ -34,9 +34,10 @@ function CoursesPage() {
 
   return (
     <>
+      <div className="overflow-hidden">
       <Header />
       <h1
-        className="text-6xl mb-6 text-center mt-8 mb"
+        className="text-6xl mb-6 text-center mt-8"
         style={{
           marginRight: React.useContext(SidebarContext)?.open ? '8rem' : '0',
         }}
@@ -53,6 +54,7 @@ function CoursesPage() {
             />
           ))}
         </div>
+      </div>
       </div>
     </>
   );
