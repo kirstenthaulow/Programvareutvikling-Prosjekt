@@ -1,5 +1,5 @@
 .uploadFileButton {
-    background-color: #28a745; /* Grønn farge */
+    background-color: #2E8B57; /* Grønn farge */
     color: white;
     font-weight: 600;
     padding: 10px 20px;
@@ -11,6 +11,6 @@
   }
   
   .uploadFileButton:hover {
-    background-color: #218838; /* Mørkere grønn ved hover */
+    background-color: #23704A; /* Mørkere grønn ved hover */
   }
   

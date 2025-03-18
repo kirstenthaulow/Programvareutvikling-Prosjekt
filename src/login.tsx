@@ -3,8 +3,7 @@ import { Session } from '@supabase/supabase-js';
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { useNavigate } from 'react-router-dom';
-import supabase from './supabase';
-import './login.css';
+import supabase from './utils/supabase';
 
 function Login() {
   const [session, setSession] = useState<Session | null>(null);
@@ -14,14 +13,16 @@ function Login() {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       if (session) {
-        navigate('/courcesPage');
+        navigate('/index');
       }
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
       if (session) {
-        navigate('/courcesPage');
+        navigate('/index');
       }
     });
 
@@ -30,9 +31,11 @@ function Login() {
 
   if (!session) {
     return (
-      <div className="login-container">
-        <h1 className="welcome-text">Welcome to Notes!</h1>
-        <div className="auth-container">
+      <div className="flex h-screen w-screen items-center justify-center">
+        <div className="flex w-full max-w-md flex-col items-center justify-center rounded-md bg-white p-6 shadow-md">
+          <h1 className="mb-4 text-2xl font-bold text-center">
+            Welcome to CookBook!
+          </h1>
           <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />
         </div>
       </div>

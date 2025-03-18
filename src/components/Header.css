@@ -1,0 +1,48 @@
+/* nav {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    background-color: #006989;
+    color: white;
+    border: none;
+    z-index: 1000;
+    width: 100%;
+    padding: 10px;
+}
+#homeButton {
+    background-color: #006989;
+    border: none;
+    color: white;
+}
+#homeButton:hover {
+    cursor: pointer;
+    color: orange
+}
+
+#star{
+    color: rgb(255, 0, 47);
+    position: fixed;
+    right: 210px;
+    top: 20px;
+
+}
+.favButton {
+    background-color: #006989;
+    border: none;
+    position: fixed;
+    top: 17px;
+    right: 140px;
+    padding: 5px;
+    font-size: 15px;
+    color: white;
+}
+
+.favButton:hover{
+    color: rgb(255, 0, 47);
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.favButton:hover #star{
+    fill:rgb(255, 0, 47);
+} */
