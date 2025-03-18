@@ -42,6 +42,14 @@ const staticNav: NavItem[] = [
         title: 'Favorites',
         url: '/favorites',
       },
+      {
+        title: 'Groups',
+        url: '/groups',
+      },
+      {
+        title: 'Recommendations',
+        url: '/index',
+      },
     ],
   },
 ];

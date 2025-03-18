@@ -27,7 +27,9 @@ function Index() {
     <>
       <Header />
       <div className="container mx-auto px-4 py-6">
-        <h1 className="text-4xl font-bold mb-6">RECOMMENDATIONS</h1>
+        <h1 className="text-6xl mb-6 font-bold text-center mt-8 mb">
+          RECOMMENDATIONS
+        </h1>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {notes.map((item, index) => (
             <NotesCard
