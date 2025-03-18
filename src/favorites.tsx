@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Favorite } from './types/global';
 import { getFavorited } from './utils/favorites';
 import Header from './components/Header';
@@ -7,14 +7,14 @@ import NotesCard from './components/NotesCard';
 const Favorites = () => {
   const [files, setFiles] = useState<Favorite[]>([]);
 
-  useEffect(() => {
-    const fetchFavoritedFiles = async () => {
-      const favoritedFiles = await getFavorited();
-      setFiles(favoritedFiles);
-    };
-
-    fetchFavoritedFiles();
+  const fetchFavoritedFiles = useCallback(async () => {
+    const favoritedFiles = await getFavorited();
+    setFiles(favoritedFiles);
   }, []);
+
+  useEffect(() => {
+    fetchFavoritedFiles();
+  }, [fetchFavoritedFiles]);
 
   return (
     <>
@@ -25,12 +25,11 @@ const Favorites = () => {
           {files.map((item, index) => (
             <NotesCard
               key={index}
-              file={{ ...item, isFavorited: false }}
+              file={{ ...item, isFavorited: true }}
               onToggle={(isFavorited) => {
+                console.log('isFavorited', isFavorited);
                 setFiles((prevNotes) =>
-                  prevNotes.map((f) =>
-                    f.name === item.name ? { ...f, isFavorited } : f
-                  )
+                  prevNotes.filter((note) => note.id !== item.id)
                 );
               }}
             />
