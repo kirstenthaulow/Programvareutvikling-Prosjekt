@@ -37,13 +37,12 @@ function Profile() {
 
   return (
     <div className="container mx-auto py-12 px-4 px-60">
-      {/* Økt bredde: max-w-5xl, og litt mer padding (p-10) */}
       <div className="w-full max-w-5xl bg-white rounded-lg shadow-md p-10">
         <h1 className="text-3xl font-bold mb-8 flex items-center gap-2">
           <span role="img" aria-label="profile">
             👤
           </span>
-          <span>Profile</span>
+          <span>PROFILE</span>
         </h1>
 
         <div className="space-y-6">
@@ -67,36 +66,35 @@ function Profile() {
                 Your shared notes will be shown here
               </p>
             </div>
-
-            <div className="flex justify-center">
-              <button
-                onClick={() => navigate('/groups')} // Naviger til groups.tsx
-                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-md transition-colors"
-              >
-                Create or Join Groups
-              </button>
-            </div>
           </div>
+        </div>
 
-       </div>
-
-        <div className="flex justify-between">
+        <div className="flex flex-col items-center">
           <button
-            onClick={handleDeleteAccount}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-md transition-colors"
+            onClick={() => navigate('/groups')}
+            className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-md transition-colors mb-4 ml-8"
           >
-            Delete Account
+            Create or Join Groups
           </button>
 
-          <button
-            onClick={async () => {
-              await supabase.auth.signOut();
-              navigate('/login');
-            }}
-            className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-md transition-colors"
-          >
-            Log Out
-          </button>
+          <div className="flex justify-between w-full max-w-md">
+            <button
+              onClick={handleDeleteAccount}
+              className="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-md transition-colors"
+            >
+              Delete Account
+            </button>
+
+            <button
+              onClick={async () => {
+                await supabase.auth.signOut();
+                navigate('/login');
+              }}
+              className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-md transition-colors"
+            >
+              Log Out
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -34,26 +34,24 @@ function CoursesPage() {
 
   return (
     <>
-      <div className="overflow-hidden">
-        <Header />
-        <h1
-          className="text-6xl mb-6 text-center mt-8"
-          style={{
-            marginRight: React.useContext(SidebarContext)?.open ? '8rem' : '0',
-          }}
-        >
-          AVAILABLE COURSES
-        </h1>
-        <div>
-          <div className="flex flex-wrap gap-4 p-3.5">
-            {courses.map((course, index) => (
-              <SubjectCard
-                key={index}
-                subjectName={course}
-                onClick={() => navigate(`/${course}`)}
-              />
-            ))}
-          </div>
+      <Header />
+      <h1
+        className="text-6xl mb-6 font-bold text-center mt-8 mb"
+        style={{
+          marginRight: React.useContext(SidebarContext)?.open ? '8rem' : '0',
+        }}
+      >
+        AVAILABLE COURSES
+      </h1>
+      <div>
+        <div className="flex flex-wrap gap-4 p-3.5">
+          {courses.map((course, index) => (
+            <SubjectCard
+              key={index}
+              subjectName={course}
+              onClick={() => navigate(`/${course}`)}
+            />
+          ))}
         </div>
       </div>
     </>

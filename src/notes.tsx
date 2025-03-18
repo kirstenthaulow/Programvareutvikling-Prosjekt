@@ -47,7 +47,7 @@ function Notes() {
     <>
       <Header />
       <div className="container mx-auto px-4 py-6">
-        <h1 className="text-4xl font-bold mb-6">{course}</h1>
+        <h1 className="text-6xl mb-6 font-bold mt-8 mb">{course}</h1>
         <div className="flex mb-6">
           <button
             className="px-5 py-2.5 bg-green-600 text-white border-none rounded-lg text-lg font-sans cursor-pointer transition-colors duration-300 ease-in-out hover:bg-green-700"
